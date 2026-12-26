@@ -1,0 +1,80 @@
+{
+ "casa": 2,
+ "forte": 5,
+ "tolera": 4,
+ "vistas": [
+  {
+   "nome": "frente",
+   "desenho": {
+    "img": "desenho-frente.png",
+    "corte": [0, 0, 900, 900],
+    "cm": 0.05111
+   },
+   "modelo": {
+    "img": "modelo-frente.png",
+    "corte": [0, 0, 900, 900],
+    "cm": 0.05111
+   },
+   "ancora": "meio dos olhos",
+   "marcos": {
+    "meio dos olhos": [450, 427, 450, 427],
+    "alto do chapeu": [450, 43, 450, 43],
+    "beira do chapeu esq": [151, 303, 109, 303],
+    "beira do chapeu dir": [749, 303, 791, 303],
+    "olho esq": [389, 427, 389, 427],
+    "olho dir": [511, 427, 511, 427],
+    "canto da boca esq": [383, 487, 383, 487],
+    "canto da boca dir": [517, 487, 517, 487],
+    "mao esq": [151, 636, 151, 636],
+    "mao dir": [749, 636, 749, 636],
+    "barriga esq": [288, 538, 288, 538],
+    "barriga dir": [612, 538, 612, 538],
+    "pe esq": [281, 814, 281, 814],
+    "pe dir": [619, 814, 619, 814],
+    "planta do pe": [450, 859, 450, 859]
+   },
+   "pares": [
+    ["beira do chapeu esq", "beira do chapeu dir"],
+    ["olho esq", "olho dir"],
+    ["mao esq", "mao dir"],
+    ["pe esq", "pe dir"]
+   ],
+   "partes": ["chapeu", "olho", "boca", "mao", "barriga", "pe", "sobrancelha"],
+   "medidas": [
+    ["largura do chapeu", "beira do chapeu esq", "beira do chapeu dir"],
+    ["vao entre os olhos", "olho esq", "olho dir"],
+    ["largura da boca", "canto da boca esq", "canto da boca dir"],
+    ["largura da barriga", "barriga esq", "barriga dir"],
+    ["altura inteira", "planta do pe", "alto do chapeu", "y"]
+   ]
+  },
+  {
+   "nome": "lado",
+   "desenho": {
+    "img": "desenho-lado.png",
+    "corte": [0, 0, 900, 900],
+    "cm": 0.05111
+   },
+   "modelo": {
+    "img": "modelo-lado.png",
+    "corte": [0, 0, 900, 900],
+    "cm": 0.05111
+   },
+   "ancora": "meio dos olhos",
+   "marcos": {
+    "meio dos olhos": [309, 427, 309, 427],
+    "alto do chapeu": [450, 43, 450, 43],
+    "beira do chapeu frente": [153, 303, 111, 303],
+    "beira do chapeu costas": [747, 303, 789, 303],
+    "barriga frente": [299, 538, 299, 538],
+    "barriga costas": [601, 538, 601, 538],
+    "ponta do pe": [325, 814, 325, 814],
+    "planta do pe": [450, 859, 450, 859]
+   },
+   "medidas": [
+    ["fundo do chapeu", "beira do chapeu frente", "beira do chapeu costas"],
+    ["fundo da barriga", "barriga frente", "barriga costas"]
+   ]
+  }
+ ]
+}

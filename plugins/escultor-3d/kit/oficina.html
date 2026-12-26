@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Oficina do escultor</title>
+<script type="importmap">{ "imports": { "three": "/kit/vendor/three.module.min.js", "escultor": "/kit/escultor.js", "kit/": "/kit/" } }</script>
+<style>body{margin:0;background:#222;color:#ddd;font:16px sans-serif}</style><p id="p">Esculpindo</p>
+<script type="module">
+// Aberta pelo exportar.mjs: faz cada item, manda o .glb e a prancha de fotos de volta, e avisa quando acaba.
+const manda = (rota, corpo) => fetch(rota, { method: 'POST', body: corpo }), diz = (t) => manda('/diz', String(t)), P = JSON.parse(await (await fetch('/pedido')).text());
+addEventListener('error', (e) => diz(`ERRO ${e.message}`)); addEventListener('unhandledrejection', (e) => diz(`ERRO ${e.reason?.stack ?? e.reason}`));
+try {
+  const E = await import('escultor'), M = await import(`/obra/${P.itens}`), I = M.ITENS, nomes = P.so?.length ? P.so : Object.keys(I), T = E.THREE; let foto = null;
+  if (P.fotos) { const { GLTFLoader } = await import('/kit/vendor/jsm/loaders/GLTFLoader.js'), L = 480, R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(L, L); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.5; const S = new T.Scene(); S.background = new T.Color(P.fundo ?? '#3a3733'); const cam = new T.PerspectiveCamera(26, 1, 0.005, 50); S.add(new T.HemisphereLight(0xdfe6f2, 0x4a4038, 1.5)); for (const [c, f, x, y, z] of [[0xfff0dc, 3.2, -2, 3, 4], [0xbfd0ff, 1.4, 4, 1.5, 1], [0xffc890, 2.2, 1, 3, -4]]) { const l = new T.DirectionalLight(c, f); l.position.set(x, y, z); S.add(l); }
+    foto = async (nome, bytes) => { const g = await new Promise((ok, no) => new GLTFLoader().parse(bytes.buffer.slice(0), '', ok, no)), o = g.scene, B = new T.Box3().setFromObject(o), c = B.getCenter(new T.Vector3()), raio = B.getSize(new T.Vector3()).length() / 2; S.add(o); let ref = null; for (const x of ['png', 'jpg', 'jpeg', 'webp']) { if (!P.ref) break; const r = await fetch(`/ref/${encodeURIComponent(nome)}.${x}`); if (r.ok) { ref = await createImageBitmap(await r.blob()); break; } }
+      // de frente e de cima; de lado; por trás; do alto; e um detalhe de perto
+      const V = [[0.45, 0.6, 1], [1.57, 0.35, 1], [3.6, 0.6, 1], [0, 1.35, 1], [0.2, 0.75, 0.45]], C = document.createElement('canvas'), col = V.length + (ref ? 1 : 0); C.width = L * col; C.height = L; const q = C.getContext('2d'); q.fillStyle = '#15120f'; q.fillRect(0, 0, C.width, L); let x = 0; if (ref) { const k = Math.min(L / ref.width, L / ref.height); q.drawImage(ref, (L - ref.width * k) / 2, (L - ref.height * k) / 2, ref.width * k, ref.height * k); x = L; }
+      for (const [a, b, z] of V) { const d = (raio / Math.sin((13 * Math.PI) / 180)) * z; cam.position.set(c.x + Math.sin(a) * Math.cos(b) * d, c.y + Math.sin(b) * d, c.z + Math.cos(a) * Math.cos(b) * d); cam.lookAt(c); R.render(S, cam); q.drawImage(R.domElement, x, 0); x += L; } S.remove(o); return new Promise((r) => C.toBlob(r, 'image/png')); }; }
+  for (const n of nomes) { if (!I[n]) { await diz(`ERRO não existe o item "${n}" (há: ${Object.keys(I).join(', ')})`); continue; } const t = performance.now(), { bytes, conta } = await E.fazer(I[n], { textura: P.textura }); await manda(`/glb/${encodeURIComponent(n)}`, bytes); if (foto) await manda(`/foto/${encodeURIComponent(n)}`, await foto(n, bytes)); await diz(`${n}: ${conta}, em ${((performance.now() - t) / 1000).toFixed(1)} s`); }
+} catch (e) { await diz(`ERRO ${e.stack ?? e}`); }
+await manda('/fim', '');
+</script></html>

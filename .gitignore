@@ -1,0 +1,11 @@
+# saídas de teste do kit
+/modelos/
+/fotos/
+/teste/
+/escultor/
+# sistema e programas
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json

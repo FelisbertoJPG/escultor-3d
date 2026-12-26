@@ -1,0 +1,17 @@
+// DA MASSA À PEÇA COM ESQUELETO: esculpe com o massa.js e devolve a peça que o exportar-criatura.mjs espera. É o caminho mais curto para criatura e gente.
+// PROVADO EM: exemplos/cogumelo.js.
+// PEDE: massa.js e liga.js. Metros.
+//   corpo: () => peca({ f, caixa: [[x0, y0, z0], [x1, y1, z1]], passo: 0.004, alvo: 3000, tinta: (x, y, z, n, o) => [r, g, b, alturaEmMetros, aspereza, metal], px: 900 })
+// f = a distância até a massa; o = { ceu, quina, vale }, de 0 a 1; px = pontos de pintura por metro (rosto 2.400, roupa 850, bicho grande 300).
+// Peça com ponta que entra em outra: enterre 2 cm. Peça dos dois lados: esculpa uma e use `espelho`.
+import { conserta, enxuga, limpa, pele, pintaQuadro, quadros } from './massa.js'; import { luzDoLugar } from './liga.js';
+export function peca({ f, caixa, passo, alvo, tinta, px = 850, pesa, maior, some = null, folga, farelo = 60, ceu = f, raios = [0.012, 0.028, 0.06, 0.11], pesos = null, arruma = null }) {
+  let M = limpa(pele(f, caixa[0], caixa[1], passo, folga), farelo, some); if (!M.T.length) throw new Error('a massa saiu vazia: a caixa cobre a forma?'); M = enxuga(M, alvo, pesa, maior, f); conserta(M, f); arruma?.(M);
+  const Q = quadros(M, px), g = { pos: [], nor: [], uv: [], idx: [], qual: [], quadros: [] }; Q.forEach((q, n) => { const b = g.pos.length / 3; for (let i = 0; i < q.pos.length; i += 3) { g.pos.push(q.pos[i], q.pos[i + 1], q.pos[i + 2]); g.nor.push(q.nor[i], q.nor[i + 1], q.nor[i + 2]); g.uv.push(((q.pos[i + q.A] - q.a0) * q.d) / q.w, ((q.pos[i + q.B] - q.b0) * q.d) / q.h); g.qual.push(n); } for (const i of q.idx) g.idx.push(i + b);
+    g.quadros.push({ w: q.w, h: q.h, assa: (W, H) => { const r = pintaQuadro({ ...q, w: W, h: H, d: (q.d * W) / q.w, dB: (q.d * H) / q.h }, f, tinta, (x, y, z, N) => luzDoLugar(ceu, x, y, z, N, raios).ceu, f, 3), S = r.w * r.h, rgb = new Uint8Array(S * 3), nor = new Uint8Array(S * 3), rug = new Uint8Array(S), met = new Uint8Array(S); for (let i = 0; i < S; i++) { for (let k = 0; k < 3; k++) { rgb[i * 3 + k] = r.cor[i * 4 + k]; nor[i * 3 + k] = r.nor[i * 4 + k]; } if (!r.nor[i * 4 + 3]) { nor[i * 3] = nor[i * 3 + 1] = 128; nor[i * 3 + 2] = 255; } rug[i] = r.orm[i * 4 + 1]; met[i] = r.orm[i * 4 + 2]; } return { w: r.w, h: r.h, rgb, nor, rug, met }; } }); });
+  if (pesos) g.pesos = Array.from({ length: g.pos.length / 3 }, (_, i) => pesos(g.pos[i * 3], g.pos[i * 3 + 1], g.pos[i * 3 + 2])); return g;
+}
+/** A mesma peça do outro lado (x trocado), com a mesma pintura. */
+export function espelho(p, trocaOsso = (n) => n.replace(/_(l|r)$/, (_, l) => (l === 'l' ? '_r' : '_l'))) { const vira = (a) => a.map((v, i) => (i % 3 ? v : -v)), idx = []; for (let i = 0; i < p.idx.length; i += 3) idx.push(p.idx[i], p.idx[i + 2], p.idx[i + 1]); return { ...p, pos: vira(p.pos), nor: vira(p.nor), idx, ...(p.pesos ? { pesos: p.pesos.map((w) => Object.fromEntries(Object.entries(w).map(([n, v]) => [trocaOsso(n), v]))) } : {}) }; }
+/** Junta peças numa só. */
+export function soma(...L) { const g = { pos: [], nor: [], uv: [], idx: [], qual: [], quadros: [] }, tem = L.some((p) => p.pesos); if (tem) g.pesos = []; for (const p of L) { const b = g.pos.length / 3, q = p.quadros.map((x) => { let i = g.quadros.indexOf(x); if (i < 0) i = g.quadros.push(x) - 1; return i; }); for (const n of ['pos', 'nor', 'uv']) for (const x of p[n]) g[n].push(x); for (const x of p.idx) g.idx.push(x + b); for (const x of p.qual) g.qual.push(q[x]); if (tem) for (let i = 0; i < p.pos.length / 3; i++) g.pesos.push(p.pesos?.[i]); } return g; }
