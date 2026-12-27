@@ -4,9 +4,13 @@ Um conjunto de agentes para o Claude Code que transforma o seu desenho num model
 
 Você entrega o concept de um item, de um monstro ou de um personagem. Um agente esculpe em código, outro pinta, e três juízes medem o modelo contra o desenho e dão nota. Só passa com 9.
 
-![Um frasco e um cogumelo com esqueleto, feitos com o kit](imagens/exemplos.png)
+![Criatura de carne e metal em três vistas: o desenho e, ao lado, o modelo](imagens/criatura-desenho-e-modelo.jpg)
 
-Os dois modelos da imagem são exemplos que vêm no pacote.
+Em cada par, o desenho está à esquerda e o modelo à direita: frente, lado e costas.
+
+![A mesma criatura de perto: boca, corpo, cauda e pernas](imagens/criatura-de-perto.jpg)
+
+O mesmo modelo, de perto. A criatura foi feita por um colega com estes agentes e não vem no pacote; os exemplos que vêm são simples e servem para testar a instalação.
 
 ## O que faz e o que não faz
 

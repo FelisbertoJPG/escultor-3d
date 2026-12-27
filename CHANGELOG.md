@@ -1,5 +1,8 @@
 # Mudanças
 
+## Depois da 0.1.0
+- Imagens novas no README: uma criatura completa, o desenho ao lado do modelo.
+
 ## 0.1.0 (26/12/2026)
 Primeira versão pública.
 - Seis agentes: escultor, texturizador, cartógrafo e três juízes (forma, fidelidade, olho do dono).
