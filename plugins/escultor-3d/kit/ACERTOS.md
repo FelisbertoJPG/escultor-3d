@@ -4,6 +4,12 @@ Cada acerto traz o que faz, os números e o arquivo pronto em `tecnicas/`. Comec
 
 O que ainda espera nota está marcado (provisório). As formas são `f(x, y, z)`, distância até a massa. `tecnicas/peca.js` leva uma massa a uma peça com esqueleto; `tecnicas/liga.js` leva ao `escultor.js`. Mexeu numa técnica, rode `node tecnicas/conferir.mjs`.
 
+## Antes da malha
+- **Prévia em barro por raio, sem malha.** Segundos por volta, com uma luz só. `previa.mjs`.
+- **O desenho por cima do modelo.** Mostra na hora até onde cada massa vai; uma massa que resistiu a quatro tentativas acertou o comprimento na primeira prévia com as linhas em cima. `contorno.mjs`.
+- **Desenho sem luz como molde.** Um conceito pintado traz brilho e sombra que se confundem com forma. Peça ou faça uma versão dele de cor chapada, sem luz, com as linhas dos músculos. Antes de usar, sobreponha ao original e meça: só serve se o contorno bater em 95% ou mais.
+- **O giro de 360 graus, com cor,** antes de oferecer opções. `giro.mjs`.
+
 ## Corpo
 - **Contorno primeiro, forma por dentro depois.** Largura, frente e costas em tabelas [altura, medida] lidas do desenho e alisadas; o músculo é relevo macio somado por cima. Volume somado a volume deixa degrau e mancha.
 - **Motor de malha.** Escultura fina, enxugada, com o relevo fino assado na malha leve. A malha vai para onde se olha: olho pesa 14, nuca 0,35. `massa.js`, `peca.js`.
@@ -49,6 +55,8 @@ O que ainda espera nota está marcado (provisório). As formas são `f(x, y, z)`
 - **Bolsa que finge fundo.** Só no three.js. `bolsa-acesa.js`.
 
 ## Encaixe e pesos
+- **Pesos calculados nas poses:** axila, ombro e virilha, de 2.056 arestas fora do limite para 26 no exemplo. `pesos-nas-poses.mjs`.
+- **Peça que nasce da pele:** a conta do corpo, afastada uma folga. Mudou o corpo, ela segue. `exemplos/colete.js`.
 - **Base com colar:** o espinho entra 2 cm e a massa de baixo sobe em volta, com 1,5 vez o raio. `chifre-e-espinho.js`.
 - **Um peso só para corpo e pano:** o braço entra por uma faixa de 10 cm, 14 na gola larga. `pesos.js`.
 - **Ferro duro, curva espalhada.** `pesos.js` (`duro`).

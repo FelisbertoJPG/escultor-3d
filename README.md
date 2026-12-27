@@ -2,7 +2,7 @@
 
 Um conjunto de agentes para o Claude Code que transforma o seu desenho num modelo 3D pronto para o jogo, num arquivo `.glb`.
 
-Você entrega o concept de um item, de um monstro ou de um personagem. Um agente esculpe em código, outro pinta, e três juízes medem o modelo contra o desenho e dão nota. Só passa com 9.
+Você entrega o concept de um item, de um monstro ou de um personagem. Um agente esculpe em código, outro pinta, outro prende ao esqueleto, e três juízes medem o modelo contra o desenho. Só passa quando não sobra defeito provado e você gostou.
 
 ![Criatura de carne e metal em três vistas: o desenho e, ao lado, o modelo](imagens/criatura-desenho-e-modelo.jpg)
 
@@ -20,7 +20,7 @@ Faz:
 - a medição do modelo contra o desenho, com números.
 
 Não faz:
-- animação. O esqueleto sai pronto para animar em outro programa, mas os pesos podem pedir ajuste;
+- animação. O esqueleto sai pronto para animar em outro programa, com os pesos provados em poses, não em movimento;
 - cópia instantânea. Um item leva minutos. Criatura e rosto levam várias voltas e horas;
 - edição de modelo feito em outro lugar. Ele julga, mas não conserta.
 
@@ -34,6 +34,7 @@ O que já foi provado e o que não:
 | Roupa, mãos, rosto e cabelo curto | provado em personagens vestidos, com nota 8 |
 | Criatura grande | provado, com várias voltas |
 | Corpo nu e rosto em close | funciona, mas é o que mais dá trabalho |
+| Pesos calculados nas poses, roupa que segue a pele | provado num personagem e no exemplo do kit |
 | Pelo de bicho | provisório |
 | Mac e Linux | deve funcionar; só foi testado no Windows |
 
@@ -86,7 +87,7 @@ Ainda não usa desenho seu, e gasta pouco.
    - `cogumelo.glb` e `folha.png`: uma criatura com esqueleto;
    - `grade/frente.png` e `grade/medidas.txt`: a medição. Plantamos um erro de 14% no chapéu do cogumelo, e a lista tem de acusar.
 
-Se faltar um programa, ele diz qual e como instalar.
+Se faltar um programa, ele diz qual e como instalar. Para conferir o kit inteiro, com o Node 22.15: `node plugins/escultor-3d/kit/prova-do-kit.mjs`, a partir de uma cópia do repositório.
 
 Para ver um `.glb`, arraste para https://gltf-viewer.donmccurdy.com ou abra no Blender.
 
@@ -109,7 +110,7 @@ Comece por um item simples. Você aprende o ritmo gastando pouco.
 | | Leve | Completo |
 |---|---|---|
 | Juízes por volta | 1 | 3 |
-| Voltas | até 3 por etapa | até passar com 9 |
+| Voltas | até 3 por etapa | até não sobrar defeito provado |
 | Bom para | item, teste, bicho simples | personagem principal, chefe, rosto |
 | Gasto | moderado | **muito maior: pode esgotar o limite do plano** |
 
@@ -119,7 +120,24 @@ Comece por um item simples. Você aprende o ritmo gastando pouco.
 /escultor-3d:julgar modelos/espada.glb conceitos/espada.png
 ```
 
-Ele devolve notas, defeitos com medida e o que está bom. Serve para modelo de qualquer origem.
+Ele diz o que está igual ao desenho, os defeitos com medida e as notas. Serve para modelo de qualquer origem.
+
+### Juiz que não inventa
+
+Juiz que procura defeito até achar faz o escultor estragar o que estava certo. Por isso:
+- cada achado leva um selo: `PROVADO` (está no desenho e foi medido), `DÚVIDA` ou `GOSTO`. Só o primeiro vai para o escultor;
+- o juiz diz o que vê, não como consertar, e "está certo, não mexa" vale como laudo;
+- o escultor não recebe nota, e pode recusar um pedido mostrando o desenho;
+- cada acerto e cada alucinação ficam num placar, em `escultor/JUIZES.md`;
+- antes de julgar, o juiz passa pelo [treino](plugins/escultor-3d/kit/treino/LEIA-ME.md): quatro exercícios com gabarito, com defeitos plantados e iscas.
+
+### Vestir e dobrar
+
+Com esqueleto, o agente `esqueletista` acha onde a pele estica e recalcula os pesos nas poses do seu jogo. A roupa segue a pele de baixo.
+
+![Um cogumelo de colete com os braços erguidos: em cima a pele e o couro esticam, embaixo não](plugins/escultor-3d/kit/imagens/pesos-antes-e-depois.jpg)
+
+Em cima, os pesos feitos por conta simples; embaixo, os calculados. São 2 segundos de cálculo. O passo a passo está em [ESQUELETO.md](plugins/escultor-3d/kit/ESQUELETO.md) e [VESTIR.md](plugins/escultor-3d/kit/VESTIR.md).
 
 ## Levar para o jogo
 
@@ -135,9 +153,11 @@ O Unity não lê textura WebP dentro do `.glb`: o modelo chega branco ou não ab
 
 ## Ensinar o seu gosto
 
-Na primeira peça ele cria a pasta `escultor/` no seu projeto. Dois arquivos são seus:
+Na primeira peça ele cria a pasta `escultor/` no seu projeto. Estes arquivos são seus:
 - `escultor/APRENDIDO.md`: o que não repetir. "Não gosto de armadura brilhante."
 - `escultor/ACERTOS.md`: o que deu certo e deve voltar.
+- `escultor/JUIZES.md`: quando um juiz acertou, e quando viu o que não havia.
+- `escultor/<peça>/APROVADO.md`: o que você já aprovou. Está fechado: ninguém mexe sem perguntar.
 
 O que você aprovar ou recusar na conversa vai para lá. Você também pode escrever à mão. Os agentes leem antes de cada peça, e a sua regra vale mais que a do kit. Atualizar o plugin não mexe nessa pasta.
 
@@ -154,7 +174,8 @@ No terminal: `claude plugin marketplace update escultor-3d` e depois `claude plu
 O escultor aprende com os juízes a cada peça. O que uma peça prova vira lição geral e entra na versão seguinte:
 - em `kit/APRENDIDO.md`, o que não errar;
 - em `kit/ACERTOS.md`, o que repetir;
-- em `kit/tecnicas/`, o código pronto.
+- em `kit/tecnicas/`, o código pronto;
+- em `kit/treino/`, o exercício que evita repetir o erro.
 
 O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
 
@@ -169,6 +190,8 @@ O [AGENTS.md](AGENTS.md) traz o mesmo processo para agentes que leem arquivos e 
 **O navegador não abriu.** Diga onde ele está: `CHROME=caminho` antes de abrir o Claude Code. Para o ffmpeg, `FFMPEG=caminho`.
 
 **Tenho só uma vista do desenho.** Funciona, mas o lado e as costas serão invenção. Ele avisa o que supôs.
+
+**Quanto demora e quanto gasta?** Um serviço de escultor levou 13 minutos e 209 mil tokens, na mediana de 59; o de um juiz, 2 minutos e 120 mil. Uma peça pede várias voltas. A tabela inteira, com o disco, está em [CUSTOS.md](plugins/escultor-3d/kit/CUSTOS.md).
 
 **Está gastando muito.** Use o modo leve, uma peça por vez, e pare no barro se a forma não agradar.
 

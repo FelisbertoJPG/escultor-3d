@@ -23,7 +23,7 @@ try {
     const pt = (p) => { const q = p.clone().project(cam); return [+(((q.x + 1) / 2) * w).toFixed(2), +(((1 - q.y) / 2) * h).toFixed(2)]; }; dados.vistas[v.nome] = { volta: v.az, altura: v.el, zero: pt(new T.Vector3()), umCentimetro: { x: pt(new T.Vector3(0.01, 0, 0)).map((q, i) => +(q - pt(new T.Vector3())[i]).toFixed(3)), y: pt(new T.Vector3(0, 0.01, 0)).map((q, i) => +(q - pt(new T.Vector3())[i]).toFixed(3)), z: pt(new T.Vector3(0, 0, 0.01)).map((q, i) => +(q - pt(new T.Vector3())[i]).toFixed(3)) } };
   }
   const H = 700, W = Math.round((w * H) / h), L = []; for (const [v, C] of fotos) { if (v.desenho) { const i = new Image(); i.src = v.desenho; await i.decode(); const lw = Math.round((i.width * H) / i.height); L.push([i, lw]); const D = document.createElement('canvas'), q = D.getContext('2d'); D.height = h; D.width = Math.round((i.width * h) / i.height) + w; q.drawImage(i, 0, 0, D.width - w, h); q.drawImage(C, D.width - w, 0); await manda(`/foto/${v.nome}-ao-lado`, await png(D)); } L.push([C, W]); }
-  const F = document.createElement('canvas'); F.height = H; F.width = L.reduce((s, x) => s + x[1], 0); const q = F.getContext('2d'); let x = 0; for (const [i, l] of L) { q.drawImage(i, x, 0, l, H); x += l; } await manda('/foto/folha', await png(F)); await manda('/dados/dados', JSON.stringify(dados));
+  if (P.folha) { const F = document.createElement('canvas'); F.height = H; F.width = L.reduce((s, x) => s + x[1], 0); const q = F.getContext('2d'); let x = 0; for (const [i, l] of L) { q.drawImage(i, x, 0, l, H); x += l; } await manda('/foto/folha', await png(F)); } await manda('/dados/dados', JSON.stringify(dados));
 } catch (e) { await diz(`ERRO ${e.stack ?? e}`); }
 await manda('/fim', '');
 </script></html>

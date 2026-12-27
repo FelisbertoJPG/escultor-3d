@@ -1,7 +1,38 @@
 # Mudanças
 
-## Depois da 0.1.0
+## 0.2.0 (27/12/2026)
+O júri mudou, e o kit ganhou treino, esqueleto e roupa.
+
+### O júri
+- O juiz não esculpe e não caça nota. Cada achado leva um selo (`PROVADO`, `DÚVIDA`, `GOSTO`), e só o provado vai para o escultor, sem receita e sem nota.
+- Julga-se do grande para o pequeno, e para-se no primeiro degrau que falha.
+- O escultor pode recusar um pedido que contraria o desenho.
+- Placar dos juízes no projeto (`escultor/JUIZES.md`) e o que já foi aprovado (`APROVADO.md`), que ninguém reabre.
+- A peça passa quando não há defeito provado em aberto e a pessoa gostou. Antes, passava com 9 em tudo.
+
+### Treino
+- `kit/treino/`: quatro exercícios com gabarito e correção automática. Anatomia, defeito plantado, de onde veio o furo e linha do desenho por cima do modelo.
+
+### Textos novos
+- `ANATOMIA.md`, `ESQUELETO.md`, `VESTIR.md` e `CUSTOS.md`.
+
+### Agente novo
+- `esqueletista`: confere juntas, mede a pele nas poses e recalcula os pesos.
+
+### Ferramentas novas
+- `contorno.mjs`, `previa.mjs`, `giro.mjs`, `regua-sulcos.mjs`, `furos.mjs`, `reduz.mjs`, `prova-de-pose.mjs`, `pesos-nas-poses.mjs` e `prova-do-kit.mjs`.
+- Exemplo novo: `exemplos/colete.js`, uma peça vestida no cogumelo.
+
+### Mudou
+- O navegador sem janela não baixa mais componentes e não deixa sobra na pasta temporária.
+- O `.glb` de criatura guarda o nome e o lugar de cada parte (`extras.pecas`).
+- `fotografar.mjs`: `--folha nao`, e a vista `lado-direito`. O nome antigo dela, `lado-esquerdo`, ainda vale, mas estava trocado: mostra a direita do personagem.
 - Imagens novas no README: uma criatura completa, o desenho ao lado do modelo.
+
+### Ainda não provado
+- `prova-de-pose.mjs` e `pesos-nas-poses.mjs` leem `.glb` de uma malha só e poses escritas à mão. Não leem animação.
+- O exercício 2 do treino foi feito uma vez por um agente sem acesso ao gabarito: ele achou os três defeitos plantados e não inventou nenhum. Falta medir quanto ele melhora um juiz.
+- O processo novo inteiro, com os sete agentes, instalado como plugin.
 
 ## 0.1.0 (26/12/2026)
 Primeira versão pública.

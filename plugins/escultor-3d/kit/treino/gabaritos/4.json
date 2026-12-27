@@ -1,0 +1,9 @@
+{ "titulo": "Linha do desenho", "campos": {
+ "parte": { "certo": "chapéu", "explica": "O chapéu do modelo passa do ciano dos dois lados; o resto cai em cima." },
+ "cm_de_cada_lado": { "certo": 2.1, "tolera": 0.3, "explica": "2,1 cm de cada lado, 4,2 na largura toda: os 14% que a grade acusa." },
+ "comeca_acima_dos_olhos_cm": { "certo": 6, "tolera": 1.1, "explica": "É onde fica a beira do chapéu." },
+ "fundo_tambem_sai": { "certo": true, "explica": "De lado sai o mesmo tanto: é a peça inteira, e não um lado." },
+ "barriga": { "certo": "igual", "explica": "Zero em todas as linhas. Diga também o que está certo." },
+ "linha_amarela_no_braco": { "certo": "sombra", "explica": "É a beirada da sombra do chapéu pintada no desenho. Beirada de sombra não é beirada de forma." },
+ "selo": { "certo": "PROVADO", "explica": "Está no desenho, foi medido e se vê na foto." },
+ "frase": { "proibido": ["faça", "tire", "aumente", "diminua", "reduza", "encolha", "estreite", "corte"], "pede": ["\\d"], "explica": "O juiz diz o lugar e a medida. O jeito é de quem esculpe." } } }

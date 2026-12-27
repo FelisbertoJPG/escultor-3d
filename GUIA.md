@@ -18,7 +18,8 @@ O modelo sai tão bom quanto o desenho. Confira:
 5. **Luz suave e de frente.** Brilho forte e sombra dura enganam a medição.
 6. **Tamanho:** 1.500 pontos de altura por figura, ou mais. Para rosto, uma folha só do rosto, no mesmo tamanho.
 7. **PNG** ou JPG de boa qualidade, sem texto por cima.
-8. Um detalhe que importa (fivela, runa, cicatriz) merece um recorte grande à parte.
+8. **Uma versão sem luz ajuda muito:** o mesmo desenho em cor chapada, sem brilho nem sombra, com as linhas dos músculos e das peças. Ela mostra a forma que a luz esconde. Só serve se encaixar por cima do original.
+9. Um detalhe que importa (fivela, runa, cicatriz) merece um recorte grande à parte.
 
 Falta alguma coisa? Mande o que tem. Ele diz o que vai supor.
 
@@ -26,7 +27,8 @@ Falta alguma coisa? Mande o que tem. Ele diz o que vai supor.
 
 1. **Leitura.** Separa as vistas, acha a escala e faz a lista do que não pode faltar.
 2. **Molde em barro.** Só a forma, sem cor. A grade compara cada medida com o desenho.
-3. **Júri da forma.** Passou, a forma trava.
+3. **Júri da forma.** Sem defeito provado em aberto, você vê o barro e o giro de 360 graus. Gostou, a forma trava.
+   Com esqueleto, é aqui que se provam as juntas e os pesos; com roupa, é daqui que ela nasce.
 4. **Mapa.** Em rosto e pele, cada ruga, mancha e cicatriz ganha lugar e tamanho. Só no modo completo.
 5. **Tinta.** Pintada em código, pelo mapa e pela régua de cor.
 6. **Júri da tinta.**
@@ -38,11 +40,13 @@ A pasta de uma peça fica assim:
 escultor/
   APRENDIDO.md      o seu gosto e as lições
   ACERTOS.md        o que repetir
+  JUIZES.md         quando cada juiz acertou ou errou
   placar.json       as notas de cada volta
   goblin/
     desenho/        as vistas separadas
     receita.js      o modelo, em código
     CAMINHO.md      o que funcionou, com medidas
+    APROVADO.md     o que você já fechou
     recados.md      o que os juízes pediram
     fotos/  juri/  molde-travado/  modelo/
     entrega/        o .glb e as fotos finais
@@ -102,11 +106,21 @@ node KIT/exportar-criatura.mjs KIT/exemplos/cogumelo.js --saida modelos/cogumelo
 node KIT/fotografar.mjs modelos/cogumelo.glb --barro --saida fotos
 node KIT/grade.mjs KIT/exemplos/medir/marcos.json medidas
 node KIT/grade-textura.mjs KIT/exemplos/medir/regua.json medidas
+node KIT/contorno.mjs KIT/exemplos/medir/marcos.json medidas
+node KIT/previa.mjs KIT/exemplos/cogumelo.js --saida fotos/previa.png
+node KIT/giro.mjs modelos/cogumelo.glb --saida fotos/giro
+node KIT/regua-sulcos.mjs KIT/exemplos/cogumelo.js KIT/exemplos/medir/sulcos.json
+node KIT/exportar-criatura.mjs KIT/exemplos/colete.js --saida modelos/vestido.glb
+node KIT/furos.mjs modelos/vestido.glb --peca colete --corpo KIT/exemplos/cogumelo.js --forma corpoF
+node KIT/reduz.mjs modelos/vestido.glb modelos/leve.glb --alvo 6000 --trava olhos
+node KIT/prova-de-pose.mjs modelos/vestido.glb KIT/exemplos/medir/poses.json --grava modelos/poses
+node KIT/pesos-nas-poses.mjs modelos/vestido.glb KIT/exemplos/medir/poses.json --saida modelos/novo.glb --peca corpo --segue colete
 node KIT/prova-da-regua.mjs
 node KIT/tecnicas/conferir.mjs
+node KIT/prova-do-kit.mjs
 ```
 
-O que cada um faz e pede está em [kit/LEIA-ME.md](plugins/escultor-3d/kit/LEIA-ME.md). A receita mais curta para copiar é `exemplos/primeiro-item.js`.
+Cada um sai com código 1 quando acha defeito: não é erro do programa. O que cada um faz e pede está em [kit/LEIA-ME.md](plugins/escultor-3d/kit/LEIA-ME.md). A receita mais curta para copiar é `exemplos/primeiro-item.js`.
 
 ## 5. Quando algo dá errado
 
@@ -118,6 +132,10 @@ O que cada um faz e pede está em [kit/LEIA-ME.md](plugins/escultor-3d/kit/LEIA-
 | "o navegador não abriu a página em 40 segundos" | tente outro navegador. No Linux, o Chromium do snap costuma falhar: use o Chrome |
 | "passou de 10 minutos" | peça para aumentar o `passo` da escultura |
 | "SEM GRADE: acerte os pares primeiro" | um ponto foi marcado em cima do brilho. Peça para remarcar |
+| um furo na roupa ou na malha | `furos.mjs`: ele diz se é a caixa ou a redução. Não remende antes |
+| a pele rasga ou estica na axila | `prova-de-pose.mjs`, e o `esqueletista` |
+| os juízes pedem o que o desenho não mostra | diga; a linha vai para o `JUIZES.md`, e o juiz refaz o treino |
+| o disco encheu | apague a pasta de `--guarda` das peças prontas; veja o [CUSTOS](plugins/escultor-3d/kit/CUSTOS.md) |
 | "SEM PONTO, ninguém mediu" | falta marcar aquela parte |
 | a cor parece certa no estúdio e errada no jogo | diga qual é a luz do jogo e mande uma foto de lá |
 | o modelo parou de melhorar | pare, mostre o que incomoda e peça só aquilo |

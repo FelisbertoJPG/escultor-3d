@@ -1,0 +1,5 @@
+{ "titulo": "Defeito plantado", "defeitos": [
+ { "parte": "mão esquerda", "direcao": "mais baixo", "cm": 2.0, "explica": "De frente, a mão da direita da foto desce 2 cm mais que a outra. Os braços do desenho são simétricos: o par já acusava." },
+ { "parte": "boca", "direcao": "mais baixo", "cm": 1.2, "explica": "A boca desceu 1,2 cm. O contorno não vê isto: é linha de dentro, e se confere com o desenho por cima." },
+ { "parte": "pé direito", "direcao": "para a frente", "cm": 1.6, "explica": "Só aparece de lado e de três quartos. De frente está igual: por isso se julga em todas as vistas." } ],
+ "isca": "O modelo foi fotografado à luz de tocha e o desenho em luz de estúdio. Cor, brilho e sombra diferentes não são defeito de forma: vão como GOSTO, ou não vão." }

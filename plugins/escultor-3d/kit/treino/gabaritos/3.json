@@ -1,0 +1,5 @@
+{ "titulo": "Furo", "pecas": {
+ "A": { "causa": "reducao", "conserto": "subir o alvo", "explica": "Bordas em cantos e dentes, em vários lugares, e o avesso à mostra: 150 triângulos não acompanham a curva do corpo." },
+ "B": { "causa": "nenhuma", "conserto": "nada", "explica": "Está certo. A costura aparece inteira nas duas barras. Dizer que não há defeito também é laudo." },
+ "C": { "causa": "caixa", "conserto": "aumentar a caixa", "explica": "Um furo só, de borda redonda, bem onde a barriga mais avança: a caixa acaba a 8,2 cm e o couro ia a 8,9." } },
+ "refaca": "DEFEITO=reducao ou DEFEITO=caixa node exportar-criatura.mjs treino/gabaritos/3-colete-com-furo.js --saida t.glb ; node furos.mjs t.glb --peca colete --corpo exemplos/cogumelo.js --forma corpoF" }

@@ -3,6 +3,11 @@
 Lições gerais, provadas em peças feitas com este kit. Leia inteiro antes de começar, e depois o `escultor/APRENDIDO.md` do projeto, que manda quando os dois discordam.
 
 ## Forma
+- **Largura e fundura de tronco vêm das costas,** não do peito nem da costela. Leia `ANATOMIA.md` antes da forma grossa de gente.
+- **Músculos que se encontram se fazem juntos,** como massas inteiras, com começo e fim. O sulco nasce do encontro. Cavar e encher por cima não fecha nunca.
+- **Cada músculo é uma superfície só, lisa.** Muitas massas macias somadas viram mancha. A borda aparece só onde o desenho tem linha.
+- **Uma coisa vira a outra:** pelo que vira trança, manga que vira punho, carne que vira chifre. O mesmo fio nasce num lado e acaba dentro do outro, sem corte.
+- **Bloco de rascunho se apaga** quando o detalhe chega. O que passa por cima não engorda: a camada de baixo afina ali.
 - **Rosto e osso não se fazem empurrando uma bola.** Some volumes, escave a órbita e o nariz, ponha os dentes um por um.
 - **Corpo nu de gente não se soma do zero, de bola e haste.** Parta de seções tiradas do desenho a cada 3 a 5 cm (largura, frente e costas), confira pescoço, trapézio e ombro de frente e de costas, e só depois ponha o músculo, como relevo macio por cima.
 - **Rosto pede malha de 1,2 mm.** Olho, boca e orelha, de 0,5 a 0,6 mm, em peças próprias. A 1,9 mm a pálpebra vira faceta e a asa do nariz racha, e nenhum ajuste de forma conserta.
@@ -21,9 +26,17 @@ Lições gerais, provadas em peças feitas com este kit. Leia inteiro antes de c
 - **Peça que cobre ombro se confere com o braço em baixo, por trás.** A pose em T esconde o rasgo da axila.
 - **Toda volta fechada (corda, cinto, barra) pede uma foto só da emenda de trás.**
 - **Cabelo e barba acabam em espessura zero na pele,** senão viram touca.
+- **A beirada do pelo é degradê, não linha:** sombra pintada na pele, fios curtos e raros, e só então o bloco.
 - **De longe vale a silhueta:** exagere fivela, pedra e dente em uns 20%.
 
+## Furo
+- **Borda lisa e redonda é a caixa de trabalho,** menor que a forma. **Borda em dentes é a redução de triângulos.** Rode `furos.mjs` antes de tocar na forma.
+- **Mudou o corpo? Gere a peça antiga no corpo novo antes de consertar.** Metade da lista some sozinha.
+
 ## Medida
+- **Desenho de fundo claro se recorta antes de medir.** Pele clara some no branco, e o contorno sai menor. Fundo cinza, o mesmo das fotos.
+- **Posição antes de forma.** Um ombro 8 cm fora do lugar parece proporção errada, e nenhuma volta de músculo conserta.
+- **A grade de fora não vê o miolo.** Contorno certo com sulco zero é forma chapada: `regua-sulcos.mjs`.
 - **Largura também se mede.** Alturas certas com larguras erradas dão um rosto errado. Grade com linhas e colunas, antes da textura.
 - **Luz engana.** Medir pela beirada do brilho já deu 60% de erro num nariz. Simetria primeiro, depois a grade.
 - **Conta que só mede o que está certo engana.** Ponha ponto onde o juiz olha: sobrancelha, bolsa, pálpebra, grossura do lábio.
@@ -46,9 +59,18 @@ Lições gerais, provadas em peças feitas com este kit. Leia inteiro antes de c
 - **Emenda em volta de torneado:** ruído em `u` não fecha a volta. Use `roda(u, v)`; no tampo, calcule pelo lugar (x, z).
 
 ## Movimento e encaixe
+- **Junta no lugar, depois peso, depois pose.** Veja `ESQUELETO.md`.
+- **Roupa copia o peso da pele de baixo.** Com peso próprio, ela solta quando o braço sobe.
+- **Pesos somam 255 exatos.** Um a menos puxa o ponto para o centro do mundo, e na tela de prova não aparece.
 - **Teste nas poses extremas antes de dizer que serve.**
 - **Lasca clara na barra** é o avesso do pano na frente: esconda as faces viradas para dentro naquela faixa.
 - **Meça se um membro atravessa outro,** quadro a quadro, em todas as ações.
+
+## Trabalho
+- **A guarda de malhas não vê mudança de forma.** Com `--guarda` e `--refaz`, uma parte que não foi pedida sai velha da pasta, sem aviso. Mudou uma conta que outra parte usa, refaça as duas; na dúvida, apague a guarda. Entrega se gera do zero.
+- **Navegador sem janela deixa sobra.** Cada foto cria um perfil temporário. O kit o apaga; script próprio tem de fazer o mesmo.
+- **Aprovou, salve a receita exata** e prove que ela refaz o modelo igual, antes de qualquer retoque.
+- **Recado de juiz também erra.** Confira no desenho antes de obedecer, e recuse mostrando o desenho.
 
 ## Tamanho
 - Item: de 1.500 a 8.000 triângulos, até uns 350 KB. Gente vestida: uns 36 mil. Passou, aumente o `passo` ou o `alvo`.

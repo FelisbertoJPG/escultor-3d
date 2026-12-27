@@ -1,0 +1,6 @@
+{
+ "braços erguidos": {"braco_l": [0, 0, 75], "braco_r": [0, 0, -75]},
+ "braços para a frente": {"braco_l": [-60, 0, 20], "braco_r": [-60, 0, -20]},
+ "passo": {"perna_l": [-45, 0, 0], "perna_r": [35, 0, 0]},
+ "tronco torcido": {"cabeca": [0, 35, 0], "braco_l": [0, 0, 40]}
+}

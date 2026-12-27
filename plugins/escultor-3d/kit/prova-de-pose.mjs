@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+// A PROVA DE POSE: põe o esqueleto em cada pose, deforma a pele e diz onde ela estica ou amassa. O olho só confere o que a conta apontou.
+//   node prova-de-pose.mjs <modelo.glb> <poses.json> [--estica 2.1] [--amassa 0.4] [--menor 0.004] [--grava pasta] [--json arquivo]        (Node 18)
+// poses.json = { "braços erguidos": { "braco_l": [0, 0, 70], "braco_r": [0, 0, -70] }, ... }   giro de cada osso em graus, em volta de x, y e z, a partir do repouso.
+// Mede cada aresta da pele contra o repouso: 1 = igual, 2 = o dobro. Acima de --estica ou abaixo de --amassa ela se vê. Arestas menores que --menor (metros) ficam de fora: são ruído.
+// Também confere os pesos: a soma de cada ponto tem de dar 1 (em bytes, 255 exatos). Se não der, o ponto é puxado para o centro do mundo, e isso só aparece longe da origem.
+// --grava: um .glb por pose, já dobrado, para o fotografar.mjs. Não lê animação: para provar um movimento, escreva os quadros dele como poses.
+import { mkdirSync, writeFileSync } from 'node:fs'; import { join } from 'node:path'; import { opcoes } from './navegador.mjs'; import { comPose, gravaGlb, leGlb, lePoses } from './glb.mjs'; import { arestas, mede, pesosDe } from './pele.mjs';
+const { op, soltos: [arq, pos] } = opcoes(); if (!arq || !pos) { console.error('Uso: node prova-de-pose.mjs <modelo.glb> <poses.json> [--estica 2.1] [--amassa 0.4] [--grava pasta]'); process.exit(2); }
+const X = leGlb(arq), poses = lePoses(pos); if (!X.G.skins?.length) { console.error('Este .glb não tem esqueleto.'); process.exit(2); } const E = +(op.estica ?? 2.1), A = +(op.amassa ?? 0.4), S = pesosDe(X), ar = arestas(X, +(op.menor ?? 0.004)), n1 = (v) => v.toFixed(2).replace('.', ',');
+if (S.tortos) console.log(`PESOS: ${S.tortos} pontos não somam 1 (o pior soma ${S.pior.toFixed(3)}). Conserte antes de tudo.`); if (S.soltos) console.log(`PESOS: ${S.soltos} lugares têm pesos diferentes dos dois lados da costura: a pele abre ali.`);
+const R = Object.entries(poses).map(([nome, p]) => mede(X, S, ar, nome, p, E, A)); for (const r of R) { console.log(`${r.nome}: ${r.estica} arestas esticadas (pior ${n1(r.pior)}), ${r.amassa} amassadas (pior ${n1(r.menos)}), de ${ar.length}`); for (const [o, q] of r.onde.slice(0, 4)) console.log(`   ${o}: ${q.n}, pior ${n1(q.v)} perto de (${q.p.map((x) => (x * 100).toFixed(1)).join('; ')}) cm no repouso`); }
+console.log(`TOTAL: ${R.reduce((a, r) => a + r.estica, 0)} esticadas e ${R.reduce((a, r) => a + r.amassa, 0)} amassadas em ${R.length} poses; pior esticão ${n1(Math.max(...R.map((r) => r.pior)))}`);
+if (op.grava) { mkdirSync(op.grava, { recursive: true }); for (const [nome, p] of Object.entries(poses)) { const alvo = join(op.grava, `${nome.replace(/[^\p{L}\p{N} _.-]/gu, '')}.glb`); gravaGlb(alvo, { ...X.G, nodes: comPose(X.G, p) }, X.bin); console.log(`gravado: ${alvo}`); } }
+if (op.json) writeFileSync(op.json, JSON.stringify(R.map(({ nome, estica, amassa, pior, menos }) => ({ nome, estica, amassa, pior, menos })), null, 1)); process.exitCode = S.tortos || R.some((r) => r.estica || r.amassa) ? 1 : 0;
