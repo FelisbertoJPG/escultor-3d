@@ -1,5 +1,9 @@
 # Mudanças
 
+## 0.3.1 (29/12/2026)
+- `kit/ROSTO.md`: cor e brilho do cabelo preto, com medida, e o estouro branco no verso do fio.
+- README: imagens do busto com o cabelo refeito.
+
 ## 0.3.0 (29/12/2026)
 Rosto detalhado e modo rápido.
 

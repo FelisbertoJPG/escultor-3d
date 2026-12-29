@@ -37,6 +37,9 @@ Uma etapa de cada vez: a seguinte não conserta a anterior, só esconde.
 - A mecha nasce espalhada na raiz e se junta numa ponta só, curva, com comprimentos diferentes. Pontas retas e iguais parecem um pente.
 - Franja e cabelo puxado para trás nascem do mesmo ponto da risca.
 - Fio solto: poucos, abertos, de tamanhos diferentes, deitados. Arcos fechados e iguais parecem mola.
+- Compare escuro, média e claro do cabelo com a foto, por quadrado da grade. Preto que sai cinza e chapado pede brilho em faixa (anisotropia) e base mais escura, não só outra cor.
+- Fio em fita: uma face só, com material de dois lados. Duas faces na mesma malha estouram em branco no verso.
+- Mantenha o especular baixo e meça o brilho em volta da cabeça toda: 99% dos pontos do cabelo até uns 110 de 255. De frente o estouro não aparece.
 - Consertou o lado, olhe a frente; depois gire a cabeça inteira.
 
 ## Quando a pessoa não consegue explicar o defeito
@@ -44,5 +47,5 @@ Uma etapa de cada vez: a seguinte não conserta a anterior, só esconde.
 
 ## Limites
 - Só dois rostos passaram por aqui. Criança, velho e gordo ainda não.
-- O resultado é modelo de olhar de perto. O cabelo em fio passa de 100 MB: para jogo, reduza ou troque por mechas chatas.
+- O resultado é modelo de olhar de perto. O cabelo em fio tem perto de 100 MB: para jogo, reduza ou troque por mechas chatas.
 - O código dos dois bustos não vem no kit, só o método e as ferramentas de medir. As imagens de referência também não.

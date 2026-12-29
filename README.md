@@ -28,6 +28,7 @@ De frente, a textura engana. É virando o rosto que se vê se a forma está cert
 - **Textura boa não salva forma chapada.** O contorno batia, mas o rosto tinha "cara de peixe": a bochecha estava 3 mm para trás, e a abertura do olho, 4,5 mm maior que a pintada.
 - **O teste também erra.** Ele aprovou um queixo com 2,3 mm de falta, porque media a receita, e não o arquivo final. Quem viu foi a pessoa, olhando.
 - **Cabelo é etapa própria.** A foto serve de marca e o fio 3D vai por cima. As primeiras pontas pareciam um pente, e os primeiros fios soltos, uma mola.
+- **Cabelo preto se acerta no brilho.** Ele saiu cinza e chapado; depois, com brilho demais, estourou em branco. De frente não se via: só girando a cabeça.
 - **Muitas voltas curtas.** O rosto todo levou horas. Cada conserto do fim levou de 5 a 16 minutos, com a pessoa dizendo o que estava errado.
 
 ![Queixo na grade: referência, modelo e argila, com o mesmo contorno azul](imagens/rosto-na-grade.jpg)
@@ -38,7 +39,7 @@ O método começou neste busto masculino, de meia-idade, em argila e com a pele 
 
 ![Busto masculino em argila e com a pele pintada](imagens/busto-masculino.jpg)
 
-**O que ainda falta:** o cabelo está mais cinza e com menos brilho que na referência, e em fio ele passa de 100 MB, pesado demais para jogo. A luz da foto fica presa na pele. O passo a passo e as ferramentas de medir estão em [ROSTO.md](plugins/escultor-3d/kit/ROSTO.md); os bustos e as referências não vêm no pacote.
+**O que ainda falta:** de lado, o alto do cabelo está um pouco mais escuro que na referência, e alguns fios ainda clareiam na ponta. Em fio, ele tem perto de 100 MB, pesado demais para jogo. A luz da foto fica presa na pele. O passo a passo e as ferramentas de medir estão em [ROSTO.md](plugins/escultor-3d/kit/ROSTO.md); os bustos e as referências não vêm no pacote.
 
 ## O que faz e o que não faz
 
