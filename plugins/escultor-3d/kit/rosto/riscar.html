@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tela de riscar</title>
+<style>
+body{margin:0;background:#15120f;color:#e8dfd0;font:16px/1.4 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:#211b16;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;color:inherit;background:#3a3028;border:2px solid #57483b;border-radius:6px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{border-color:#fff;background:#57483b}
+#envia{background:#7a2a1e;border-color:#a8402f;margin-left:auto}
+i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px}
+#diz{padding:8px 12px;min-height:22px}
+canvas{display:block;width:100%;max-width:min(100%,1100px);margin:0 auto;touch-action:none;cursor:crosshair}
+</style></head><body>
+<header><button data-c="#ff3b30" aria-pressed="true"><i style="background:#ff3b30"></i>Está errado</button><button data-c="#2f8bff" aria-pressed="false"><i style="background:#2f8bff"></i>Como eu quero</button><button id="desfaz">Desfazer</button><button id="limpa">Limpar</button><button id="envia">Enviar</button></header>
+<div id="diz" role="status" style="position:sticky;top:62px;z-index:2;background:#15120f">Risca em cima da foto e aperta Enviar.</div>
+<canvas id="q"></canvas>
+<script>
+const q = document.getElementById('q'), g = q.getContext('2d'), diz = document.getElementById('diz'), im = new Image();
+let cor = '#ff3b30', T = [], M = [], t = null; // M = o que eu desenhei; T = o que ele risca
+fetch('azul.json?' + Date.now()).then((r) => r.ok ? r.json() : []).then((m) => { M = m; if (q.width > 400) pinta(); }).catch(() => {});
+const pinta = () => { g.drawImage(im, 0, 0); g.lineCap = g.lineJoin = 'round'; g.lineWidth = Math.max(3, q.width / 285);
+  for (const { c, p } of [...M, ...T]) { g.strokeStyle = c; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (p.length === 1) g.lineTo(p[0][0] + .1, p[0][1]); g.stroke(); } };
+im.onload = () => { q.width = im.width; q.height = im.height; pinta(); }; im.src = 'foto?' + Date.now();
+const em = (e) => { const r = q.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * q.width), Math.round((e.clientY - r.top) / r.height * q.height)]; };
+q.onpointerdown = (e) => { if (e.button) return; try { q.setPointerCapture(e.pointerId); } catch {} t = { c: cor, p: [em(e)] }; T.push(t); pinta(); };
+q.onpointermove = (e) => { if (t) { t.p.push(em(e)); pinta(); } }; q.onpointerup = q.onpointercancel = () => { t = null; };
+document.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { cor = b.dataset.c; document.querySelectorAll('[data-c]').forEach((o) => o.setAttribute('aria-pressed', o === b)); }; });
+document.getElementById('desfaz').onclick = () => { T.pop(); pinta(); }; document.getElementById('limpa').onclick = () => { T = []; pinta(); };
+document.getElementById('envia').onclick = async () => { if (!T.length) { diz.textContent = 'Ainda não tem risco nenhum.'; return; } diz.textContent = 'Enviando...';
+  try { const h = String(Date.now()), b = await new Promise((ok) => q.toBlob(ok, 'image/jpeg', .9)); for (const [x, d] of [['jpg', b], ['json', JSON.stringify({ largura: q.width, altura: q.height, tracos: T })]]) { const r = await fetch('/riscos/' + h + '.' + x, { method: 'POST', body: d }); if (!r.ok) throw 0; } diz.textContent = 'Enviado. Me avisa no chat ou na chamada que eu leio.'; } catch { diz.textContent = 'Não consegui salvar. O risco continua na tela; me avisa no chat.'; } };
+</script></body></html>

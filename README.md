@@ -12,6 +12,34 @@ Em cada par, o desenho está à esquerda e o modelo à direita: frente, lado e c
 
 O mesmo modelo, de perto. A criatura foi feita por um colega com estes agentes e não vem no pacote; os exemplos que vêm são simples e servem para testar a instalação.
 
+## Rosto detalhado: como foi
+
+![À esquerda a referência, no meio o modelo, à direita um por cima do outro](imagens/rosto-referencia-e-modelo.jpg)
+
+À esquerda, a referência, uma imagem gerada por IA. No meio, o modelo 3D. À direita, um por cima do outro. A cor da pele vem da referência, projetada no modelo; a forma, os olhos e cada fio de cabelo são geometria feita em código.
+
+![O mesmo modelo virado para os dois lados e de perfil](imagens/rosto-de-lado.jpg)
+
+De frente, a textura engana. É virando o rosto que se vê se a forma está certa, e foi ali que apareceu quase todo o trabalho.
+
+**O que aprendemos fazendo:**
+- **A grade manda.** Letras, números e o contorno em azul por cima da foto e do modelo. Quando pulamos essa parte, tivemos de refazer.
+- **O perfil precisa ser perfil.** A primeira foto de lado estava girada 18 graus, e o rosto saiu bicudo. Uma foto reta resolveu.
+- **Textura boa não salva forma chapada.** O contorno batia, mas o rosto tinha "cara de peixe": a bochecha estava 3 mm para trás, e a abertura do olho, 4,5 mm maior que a pintada.
+- **O teste também erra.** Ele aprovou um queixo com 2,3 mm de falta, porque media a receita, e não o arquivo final. Quem viu foi a pessoa, olhando.
+- **Cabelo é etapa própria.** A foto serve de marca e o fio 3D vai por cima. As primeiras pontas pareciam um pente, e os primeiros fios soltos, uma mola.
+- **Muitas voltas curtas.** O rosto todo levou horas. Cada conserto do fim levou de 5 a 16 minutos, com a pessoa dizendo o que estava errado.
+
+![Queixo na grade: referência, modelo e argila, com o mesmo contorno azul](imagens/rosto-na-grade.jpg)
+
+A mesma grade nos três: referência, modelo com cor e argila.
+
+O método começou neste busto masculino, de meia-idade, em argila e com a pele pintada:
+
+![Busto masculino em argila e com a pele pintada](imagens/busto-masculino.jpg)
+
+**O que ainda falta:** o cabelo está mais cinza e com menos brilho que na referência, e em fio ele passa de 100 MB, pesado demais para jogo. A luz da foto fica presa na pele. O passo a passo e as ferramentas de medir estão em [ROSTO.md](plugins/escultor-3d/kit/ROSTO.md); os bustos e as referências não vêm no pacote.
+
 ## O que faz e o que não faz
 
 Faz:
@@ -33,7 +61,8 @@ O que já foi provado e o que não:
 | Itens, elmos e armas | bem provado |
 | Roupa, mãos, rosto e cabelo curto | provado em personagens vestidos, com nota 8 |
 | Criatura grande | provado, com várias voltas |
-| Corpo nu e rosto em close | funciona, mas é o que mais dá trabalho |
+| Rosto em close, com referência realista | provado em dois bustos, com muitas voltas; pesado para jogo |
+| Corpo nu | funciona, mas dá trabalho |
 | Pesos calculados nas poses, roupa que segue a pele | provado num personagem e no exemplo do kit |
 | Pelo de bicho | provisório |
 | Mac e Linux | deve funcionar; só foi testado no Windows |
@@ -105,14 +134,14 @@ Para ver um `.glb`, arraste para https://gltf-viewer.donmccurdy.com ou abra no B
 
 Comece por um item simples. Você aprende o ritmo gastando pouco.
 
-### Leve ou completo
+### Rápido, leve ou completo
 
-| | Leve | Completo |
-|---|---|---|
-| Juízes por volta | 1 | 3 |
-| Voltas | até 3 por etapa | até não sobrar defeito provado |
-| Bom para | item, teste, bicho simples | personagem principal, chefe, rosto |
-| Gasto | moderado | **muito maior: pode esgotar o limite do plano** |
+| | Rápido | Leve | Completo |
+|---|---|---|---|
+| Juízes por volta | nenhum: você julga | 1 | 3 |
+| Voltas | uma ou duas por região | até 3 por etapa | até não sobrar defeito provado |
+| Bom para | protótipo, criatura de cenário, variação | item, teste, bicho simples | personagem principal, chefe, rosto |
+| Gasto | o menor | moderado | **muito maior: pode esgotar o limite do plano** |
 
 ### Julgar um modelo que já existe
 
@@ -198,6 +227,10 @@ O [AGENTS.md](AGENTS.md) traz o mesmo processo para agentes que leem arquivos e 
 **Posso vender um jogo com os modelos?** Sim. A licença daqui é MIT e não pede nada sobre os modelos que você gera. Os direitos do desenho continuam com quem o fez.
 
 Mais respostas no [GUIA](GUIA.md#5-quando-algo-dá-errado).
+
+## Créditos
+
+Projeto, processo e direção de [FelisbertoJPG](https://github.com/FelisbertoJPG), que também criou as etiquetas no código e os kits que crescem com as peças aprovadas. O modo com um escultor só e o medidor de tokens vieram do fork de [SRNOFACEXXXX](https://github.com/SRNOFACEXXXX/escultor-3d). Quem fez o quê está em [ECONOMIA.md](plugins/escultor-3d/kit/ECONOMIA.md).
 
 ## Licença
 

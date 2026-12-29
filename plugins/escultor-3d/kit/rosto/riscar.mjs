@@ -1,0 +1,12 @@
+// node riscar.mjs <foto.jpg> [pasta dos riscos] [porta]    abre a TELA DE RISCAR com qualquer imagem: vermelho = está errado, azul = como eu quero.
+// O endereço sai na tela. Cada envio vira <pasta>/<hora>.jpg (a foto riscada) e <hora>.json (os traços, em pixels da foto).
+// Para desenhar por cima antes de ele ver: azul.json ao lado da foto, lista de { "c": "#2f8bff", "p": [[x, y], ...] }.
+// Só atende este computador. Rode em segundo plano e encerre quando ele terminar.
+import { createServer } from 'node:http'; import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { dirname, join, resolve } from 'node:path';
+const [foto, pasta = 'riscos', porta = '5995'] = process.argv.slice(2); if (!foto || !existsSync(foto)) { console.log('falta a foto: node riscar.mjs <foto.jpg> [pasta] [porta]'); process.exit(1); }
+const aqui = new URL('./riscar.html', import.meta.url), sai = resolve(pasta), azul = join(dirname(resolve(foto)), 'azul.json');
+createServer((q, r) => { const u = q.url.split('?')[0], da = (t, b) => { r.writeHead(200, { 'content-type': t, 'cache-control': 'no-store' }); r.end(b); }, m = /^\/riscos\/(\d{13})\.(jpg|json)$/.exec(u);
+  if (q.method === 'POST') { const o = q.headers.origin; if (!m || (o && o !== `http://${q.headers.host}`)) { r.writeHead(403); return r.end(); } const P = []; let n = 0; q.on('data', (b) => { n += b.length; if (n > 2e7) q.destroy(); else P.push(b); });
+    return q.on('end', () => { try { const b = Buffer.concat(P); if (m[2] === 'json') JSON.parse(b.toString('utf8')); else if (b[0] !== 0xff || b[1] !== 0xd8) throw 0; mkdirSync(sai, { recursive: true }); writeFileSync(join(sai, m[1] + '.' + m[2]), b); r.writeHead(204); r.end(); if (m[2] === 'json') console.log('risco novo:', join(sai, m[1] + '.json')); } catch { r.writeHead(400); r.end(); } }); }
+  if (u === '/') return da('text/html; charset=utf-8', readFileSync(aqui)); if (u === '/foto') return da(/png$/i.test(foto) ? 'image/png' : 'image/jpeg', readFileSync(foto)); if (u === '/azul.json') return da('application/json', existsSync(azul) ? readFileSync(azul) : '[]'); r.writeHead(404); r.end();
+}).on('error', (e) => { console.log(e.code === 'EADDRINUSE' ? `a porta ${porta} está ocupada: passe outra no fim do comando` : e.message); process.exit(1); }).listen(+porta, '127.0.0.1', () => console.log(`tela de riscar: http://localhost:${porta}/   riscos em ${sai}`));

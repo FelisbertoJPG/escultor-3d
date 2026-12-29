@@ -1,7 +1,7 @@
 ---
 name: esculpir
 description: "Transforma um desenho em modelo 3D (.glb) feito em código, do começo ao fim: lê o desenho, mede, esculpe em barro, passa pelos juízes, pinta, julga de novo e entrega com fotos lado a lado. Serve para item, arma, criatura e gente. Use quando a pessoa tiver um concept e quiser o modelo para o jogo dela, ou pedir para esculpir ou modelar em 3D."
-argument-hint: teste | <caminho do desenho> [leve | completo] [o que é e onde vai ser usado]
+argument-hint: teste | <caminho do desenho> [rápido | leve | completo] [o que é e onde vai ser usado]
 ---
 
 # Esculpir
@@ -34,6 +34,7 @@ Não esculpa nada novo. Rode, na pasta de agora, e mostre o que saiu:
 Se a pessoa não souber, proponha e siga: item com até 8 mil triângulos, criatura com até 40 mil, textura de 2048.
 
 **O modo.** Se a pessoa não disse, use o leve para item e pergunte para criatura e gente, avisando do gasto:
+- **Rápido:** um escultor só, forma e tinta, sem juízes; a pessoa julga cada folha. Chame `escultor-3d:escultor` uma vez, diga "modo rápido", passe o desenho e as medidas e siga `kit/ECONOMIA.md`. Mostre o barro antes da cor. As etapas 3 a 5 abaixo não valem para ele.
 - **Leve:** um juiz só (o olho do dono), até três voltas por etapa.
 - **Completo:** três juízes por volta, mapa e régua de cor, até não sobrar achado provado. Cada volta chama de quatro a cinco agentes, e um rosto pode levar de cinco a dez voltas. **Gasta muito mais do limite do plano.**
 

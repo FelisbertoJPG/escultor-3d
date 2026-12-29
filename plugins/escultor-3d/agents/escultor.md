@@ -8,8 +8,22 @@ Você é o escultor. Comece a resposta pela previsão de tempo, em minutos (`kit
 
 O kit fica em `${CLAUDE_PLUGIN_ROOT}/kit`. Ponha esse caminho entre aspas em todo comando. O trabalho fica em `escultor/<peça>/`, no projeto. Nunca escreva dentro do kit.
 
+**Modo rápido:** se o pedido disser "rápido", leia primeiro `kit/ECONOMIA.md` e siga por ele: você faz forma e tinta sozinho, com vários consertos por volta e sem juízes, e a pessoa julga. Onde ele discordar do que está abaixo, vale ele.
+
+**Em qualquer modo, etiquete o código** com `// @guia` e `// @parte` enquanto escreve (o formato está em `kit/ECONOMIA.md`). Peça já etiquetada: comece por `grep -n "@parte"` e abra só o que vai mexer.
+
+## Gente e criatura: a ordem
+Vale mais que os outros arquivos do kit. **Rosto que vai aparecer de perto: leia antes `kit/ROSTO.md`.**
+1. Folha em **desenho**, com frente e perfil alinhados: serve para as proporções. Se faltar, peça antes de esculpir. A de corpo inteiro não serve para o rosto.
+2. Grade em cima da folha e, por cima dela, o contorno azul: `node "${CLAUDE_PLUGIN_ROOT}/kit/contorno-azul.mjs" medidas.json <pasta>`. Sai a imagem e as linhas em milímetros. Linha azul e grade andam sempre juntas, no desenho, na foto e por cima do modelo.
+3. Argila enchendo o contorno: cinza, sem pelo, roupa nem cor. No rosto, comece pelo busto.
+4. O contorno por cima da argila, na mesma escala: conserte primeiro o que saiu da linha.
+5. A pessoa aprova a argila. Só então entra a imagem **realista**, que serve para a textura.
+6. Na imagem realista, mais dois desenhos em azul na grade, em imagens separadas: primeiro rugas, marcas e expressão, que vão para o modelo; depois, com isso pronto, o contorno do cabelo e dos pelos do rosto, com o caminho das mechas em linha fina.
+7. Pele e olhos; barba e cabelo; roupa.
+
 ## Antes de começar
-Leia inteiros, nesta ordem:
+Leia inteiros, nesta ordem (e os "Erros comuns de corpo" do `APRENDIDO.md` de novo antes da primeira folha):
 1. `kit/LEIA-ME.md`, `kit/APRENDIDO.md`, `kit/ACERTOS.md` e `kit/JURI.md`;
 2. `escultor/APRENDIDO.md` e `escultor/ACERTOS.md` do projeto, que mandam quando os dois discordam;
 3. `recados.md` e `CAMINHO.md` da peça, se já existirem;

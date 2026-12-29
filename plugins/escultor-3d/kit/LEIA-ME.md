@@ -12,6 +12,7 @@ As ferramentas que os agentes usam. Também dá para usar à mão, de qualquer p
 | `grade.mjs` | mede a forma: desenho e modelo na mesma grade, com a lista do que está grande ou pequeno demais | Node 18, ffmpeg |
 | `grade-textura.mjs` | mede a tinta: o que está claro, vermelho ou liso demais, casa a casa | Node 18, ffmpeg |
 | `prova-da-regua.mjs` | prova que a régua de tinta diz a verdade com o seu desenho | Node 18, ffmpeg |
+| `contorno-azul.mjs` | grade de 1 cm com o contorno traçado em azul por cima da imagem, e as linhas em mm | Node 18, ffmpeg, navegador |
 | `contorno.mjs` | põe as linhas do desenho por cima do modelo e diz quanto o contorno sai, sem marcar ponto | Node 18, ffmpeg |
 | `previa.mjs` | desenha a forma em barro sem gerar malha | Node 22.15, ffmpeg |
 | `giro.mjs` | GIF de 360 graus e prancha de 8 vistas de um `.glb` | Node 18, navegador, ffmpeg |
@@ -21,6 +22,12 @@ As ferramentas que os agentes usam. Também dá para usar à mão, de qualquer p
 | `prova-de-pose.mjs` | dobra o esqueleto e diz onde a pele estica ou amassa | Node 18 |
 | `pesos-nas-poses.mjs` | recalcula os pesos onde a pele estica, e faz a roupa seguir a pele | Node 18 |
 | `prova-do-kit.mjs` | roda todas as ferramentas nos exemplos e confere o resultado | Node 22.15, navegador, ffmpeg |
+| `medir-tokens.py` | soma os tokens de uma sessão do Claude Code, sem mostrar a conversa | Python 3 |
+| `rosto/mudou.mjs` | quanto cada região do rosto mudou entre dois `.glb`, em mm | Node 18 |
+| `rosto/borda.mjs` | a mandíbula do arquivo final contra o contorno azul | Node 18 |
+| `rosto/perfil-da-foto.mjs` | mede o perfil direto da foto reta de lado | Node 18, ffmpeg |
+| `rosto/invalidos.mjs` | acha ponto sem valor em qualquer `.glb` | Node 18 |
+| `rosto/riscar.mjs` | tela para riscar o defeito em cima da imagem | Node 18, navegador |
 | `progresso.mjs` | guarda em que etapa está cada peça, para uma página mostrar | Node 18 |
 | `escultor.js` | a oficina: formas, escultura por volumes, tintas e o fechamento do `.glb` | |
 | `tecnicas/` | código pronto do que deu certo, um arquivo por assunto, com o uso no alto | |
@@ -41,6 +48,6 @@ import { pele, haste } from 'kit/tecnicas/massa.js';
 
 Item sem esqueleto: comece por `exemplos/primeiro-item.js`. Criatura: comece por `exemplos/cogumelo.js`.
 
-Por assunto: `ANATOMIA.md` (gente), `ESQUELETO.md` (juntas e pesos), `VESTIR.md` (roupa e armadura), `CUSTOS.md` (tempo, tokens e disco).
+Por assunto: `ANATOMIA.md` (gente), `ROSTO.md` (rosto detalhado, com referência realista), `ESQUELETO.md` (juntas e pesos), `VESTIR.md` (roupa e armadura), `CUSTOS.md` (tempo, tokens e disco), `ECONOMIA.md` (o modo rápido, as etiquetas no código e os kits do projeto).
 
 Antes de cada peça: `APRENDIDO.md` (o que não errar), `ACERTOS.md` (o que repetir) e `JURI.md` (como se julga). Depois os do projeto, em `escultor/`. Quando os dois discordam, vale o do projeto.

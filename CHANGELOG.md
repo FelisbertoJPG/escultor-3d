@@ -1,5 +1,25 @@
 # Mudanças
 
+## 0.3.0 (29/12/2026)
+Rosto detalhado e modo rápido.
+
+### Rosto
+- `kit/ROSTO.md`: a ordem para sair de uma referência realista e chegar ao busto pintado e com cabelo, com os erros de dois bustos. Processo de FelisbertoJPG.
+- `kit/contorno-azul.mjs`: a grade com o contorno azul por cima da imagem, ideia de FelisbertoJPG.
+- `kit/rosto/`: `mudou.mjs`, `borda.mjs`, `perfil-da-foto.mjs`, `invalidos.mjs` e a tela de riscar, `riscar.mjs`.
+- README: como foi fazer o primeiro rosto feminino detalhado.
+
+### Modo rápido
+- `kit/ECONOMIA.md`: um escultor só, sem juízes, com rascunho grosso, vários consertos por volta e a pessoa como juiz. O escultor único, os consertos juntos e o `kit/medir-tokens.py` vêm do fork de SRNOFACEXXXX; a meta de 5 minutos e a pessoa como juiz são de FelisbertoJPG.
+- Etiquetas no código (`@guia` e `@parte`), ideia de FelisbertoJPG, em todos os modos: a volta seguinte acha cada parte do corpo sem reler a receita.
+- Kits do projeto, ideia de FelisbertoJPG: a parte aprovada fica guardada para a próxima peça.
+
+### Consertado
+- `tecnicas/massa.js`: peça fina (pálpebra, borda de pele, dente) saía com lascas, porque a ferramenta lia o outro lado dela. `enxuga` e `conserta` ganham `ep`, e `pintaQuadro` ganha `raso`. Quem não usa continua igual.
+
+### Lições novas
+- `APRENDIDO.md`: erros comuns de corpo, com a causa e o jeito certo, e a ordem para fazer um rosto.
+
 ## 0.2.0 (27/12/2026)
 O júri mudou, e o kit ganhou treino, esqueleto e roupa.
 
