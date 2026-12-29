@@ -1,0 +1,19 @@
+// SEM COR ANTES DO SIM DA PESSOA NA FORMA. O sim fica em forma.json, junto de uma cópia da argila aprovada. Mudou a forma, o sim vence.
+//   node forma-aprovada.mjs aberto "bochecha direita funda"          defeito que a pessoa apontou: trava a cor até ser resolvido
+//   node forma-aprovada.mjs resolvido 1 "consertado na v4"           ou "ela disse: deixa para depois"
+//   node forma-aprovada.mjs grava <argila.glb> "a fala da pessoa"    só depois de ela VER a argila de frente, a 40 e a 90 graus. Fala inventada é mentira na entrega
+//   node forma-aprovada.mjs grava <argila.glb> "ordem dela para não parar" juiz     quem fechou foi o juiz de anatomia, porque ela mandou seguir sem ela
+//   node forma-aprovada.mjs [modelo.glb]                             a cor pode começar? Sai com erro se não. Com um .glb, compara a forma dele com a aprovada
+import { spawnSync } from 'node:child_process'; import { createHash } from 'node:crypto'; import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url'; import { le, recusa } from './confere.mjs';
+const aqui = dirname(fileURLToPath(import.meta.url)), ARQ = 'forma.json', COPIA = 'argila-do-sim.glb', RECEITA = ['forma.js', 'perfil-cm.json'];
+const resumo = () => { const H = createHash('sha1'); let n = 0; for (const f of RECEITA) if (existsSync(f)) { H.update(f).update(readFileSync(f)); n++; } return n ? H.digest('hex') : null; };
+export function falta(glb) { const F = le(ARQ), ab = (F.abertos ?? []).filter((a) => !a.resolvido); if (!F.fala) return 'a pessoa ainda não aprovou a forma. Mostre a argila de frente, a 40 e a 90 graus, e espere'; if (ab.length) return `há defeito em aberto: ${ab.map((a) => a.o).join('; ')}`;
+  if (!glb) return F.receita && F.receita !== resumo() ? `a forma mudou depois do sim ("${F.fala}"). Mostre de novo` : null;
+  if (!existsSync(COPIA)) return `falta ${COPIA}`; const r = spawnSync(process.execPath, [join(aqui, 'mudou.mjs'), COPIA, glb], { encoding: 'utf8', env: { ...process.env, FORA: '0.3' } }); return r.status ? `a forma de ${glb} não é a aprovada:\n${(r.stdout + r.stderr).trim()}` : null; }
+if (process.argv[1] === fileURLToPath(import.meta.url)) { const [o, a, b, quem = 'pessoa'] = process.argv.slice(2), F = { abertos: [], ...le(ARQ) }, poe = () => writeFileSync(ARQ, JSON.stringify(F, null, 1)), fim = (t, c = 0) => { console.log(t); process.exit(c); };
+  if (o === 'aberto') { if (!a) fim('diga o defeito', 2); F.abertos.push({ o: a, em: new Date().toISOString() }); poe(); fim(`aberto nº ${F.abertos.length}: ${a}. A cor fica travada.`); }
+  if (o === 'resolvido') { if (!F.abertos[a - 1] || !b) fim('uso: resolvido <nº> "como, ou a fala dela"', 2); F.abertos[a - 1].resolvido = b; poe(); fim(`nº ${a} resolvido: ${b}`); }
+  if (o === 'grava') { if (!a || !existsSync(a) || !b) fim('uso: grava <argila.glb> "a fala da pessoa"', 2); if (!['pessoa', 'juiz'].includes(quem)) fim('quem: pessoa ou juiz', 2); const ab = F.abertos.filter((x) => !x.resolvido); if (ab.length) fim(`há defeito em aberto: ${ab.map((x) => x.o).join('; ')}. Pergunte se termina antes da cor`, 1);
+    const m = recusa([a]); if (m) fim(m, 1); const borda = existsSync('azul-frente.json') ? spawnSync(process.execPath, [[join(aqui, 'borda', 'borda.mjs'), join(aqui, 'borda.mjs')].find(existsSync), 'azul-frente.json', a]).status === 0 : true; if (!borda && quem === 'juiz') fim('a borda não fecha: só a pessoa pode aceitar assim', 1);
+    copyFileSync(a, COPIA); Object.assign(F, { fala: b, quem, quando: new Date().toISOString(), argila: a, receita: resumo(), bordaAceita: !borda }); poe(); fim(`forma aprovada (${quem}): "${b}". A cor pode começar.`); }
+  const m = falta(o); fim(m ? `SEM COR: ${m}` : 'A cor pode começar.', m ? 1 : 0); }

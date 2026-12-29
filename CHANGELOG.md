@@ -1,5 +1,12 @@
 # Mudanças
 
+## 0.4.0 (29/12/2026)
+Rosto com menos retrabalho. Saiu da medição de um busto inteiro: 22 minutos de cor em forma ainda não aprovada, e dez de treze defeitos que um programa acharia antes da pessoa.
+- `kit/rosto/confere.mjs`: uma conferência só antes de cada foto. O `fotografar.mjs` recusa a forma que não passou, quando há `confere.json`.
+- `kit/rosto/forma-aprovada.mjs`: guarda o sim da pessoa na forma. Mudou a forma, o sim vence.
+- `kit/rosto/FICHA.md`: o pedido em uma página, para um escultor novo a cada serviço.
+- `kit/ROSTO.md`: regras juntas, com as travas no lugar do texto repetido.
+
 ## 0.3.1 (29/12/2026)
 - `kit/ROSTO.md`: cor e brilho do cabelo preto, com medida, e o estouro branco no verso do fio.
 - README: imagens do busto com o cabelo refeito.

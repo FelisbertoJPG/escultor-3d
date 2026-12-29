@@ -29,6 +29,7 @@ De frente, a textura engana. É virando o rosto que se vê se a forma está cert
 - **O teste também erra.** Ele aprovou um queixo com 2,3 mm de falta, porque media a receita, e não o arquivo final. Quem viu foi a pessoa, olhando.
 - **Cabelo é etapa própria.** A foto serve de marca e o fio 3D vai por cima. As primeiras pontas pareciam um pente, e os primeiros fios soltos, uma mola.
 - **Cabelo preto se acerta no brilho.** Ele saiu cinza e chapado; depois, com brilho demais, estourou em branco. De frente não se via: só girando a cabeça.
+- **Regra que importa vira trava.** Medimos o trabalho inteiro: 22 minutos foram de cor em forma ainda não aprovada, e dez de treze defeitos que a pessoa achou, um programa acharia antes. Agora, sem conferência não há foto, e a cor pede o sim da pessoa.
 - **Muitas voltas curtas.** O rosto todo levou horas. Cada conserto do fim levou de 5 a 16 minutos, com a pessoa dizendo o que estava errado.
 
 ![Queixo na grade: referência, modelo e argila, com o mesmo contorno azul](imagens/rosto-na-grade.jpg)

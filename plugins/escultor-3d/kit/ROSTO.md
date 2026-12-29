@@ -6,10 +6,18 @@ Aprendido em dois bustos, um homem e uma mulher. Leia antes de qualquer rosto qu
 
 **Medidas:** cm no traçado, metro no `.glb`. Zero no meio dos olhos; x = esquerda da pessoa, y = cima, z = frente. As ferramentas esperam partes com nome começado por `rosto`, `olhos` e `resto` (crânio, pescoço e ombros).
 
+## A conferência e o sim, em programa
+Regra escrita se esquece. Estas duas param o trabalho. Rode na pasta do rosto:
+- **Antes de cada foto:** `node rosto/confere.mjs antes.glb depois.glb bochecha` (na primeira versão, `-` no lugar do antes). Junta três contas: ponto sem valor, o que mudou e a borda do queixo contra o azul. Leva menos de 2 segundos. Criado o `confere.json`, o `fotografar.mjs` recusa a forma que não passou.
+- **Antes da cor:** `node rosto/forma-aprovada.mjs grava argila.glb "a fala da pessoa"`, e `node rosto/forma-aprovada.mjs modelo.glb` diz se a cor pode começar. Mudou a forma, o sim vence. Defeito que ela apontou entra com `aberto "..."` e trava até ser resolvido. Nunca escreva fala que ela não disse.
+- Elas não veem furo, onda fina, orelha, pescoço, cabelo nem expressão. Isso é olhar.
+
+**Serviço novo, escultor novo:** argila, cor e cabelo vão cada um para um agente descansado, com a `rosto/FICHA.md` preenchida. Um agente só, em cinco serviços, encheu a memória três vezes. Retoque rápido continua com o mesmo.
+
 ## A ordem
 Uma etapa de cada vez: a seguinte não conserta a anterior, só esconde.
 1. **Grade e azul.** Grade de 1 cm com letras e números sobre a foto, frente e perfil, e o contorno traçado em azul: rosto, olhos, nariz, boca, sobrancelha; de lado, também o canto do olho, a asa do nariz e a orelha. A grade e o traçado saem de `node contorno-azul.mjs medidas.json <pasta>`; o perfil sai medido: `node rosto/perfil-da-foto.mjs`.
-2. **Argila até o azul fechar,** sem cor e sem cabelo. A pessoa aprova aqui.
+2. **Argila até o azul fechar,** sem cor e sem cabelo. A pessoa aprova aqui, com a argila de frente, a 40 e a 90 graus. Pintar antes disso custou 22 minutos jogados fora num busto.
 3. **Volume, que o azul não vê.** Bochecha e osso do olho podem estar chapados com o contorno perfeito. Olhe a 40 graus com luz de lado, junto da referência.
 4. **Cor.** Só então a foto entra.
 5. **Cabelo,** em fio 3D, por cima das marcas da foto.
@@ -17,12 +25,11 @@ Uma etapa de cada vez: a seguinte não conserta a anterior, só esconde.
 
 ## Forma
 - **A linha azul é obrigatória e não basta.** Um rosto liso com textura boa parece jogo antigo com textura nova: os olhos saltam e a expressão some.
-- **Mexa pouco por vez:** até 2 mm na região, com raio de até 1,5 cm, e 1 mm fora dela. Confira com `node rosto/mudou.mjs antes.glb depois.glb bochecha`.
+- **Mexa pouco por vez:** até 2 mm na região, com raio de até 1,5 cm, e 1 mm fora dela. Mais que isso, só medido na foto: `LIMITE=3 MOTIVO="o que mediu"` antes do `confere.mjs`.
 - **Nunca corrija a bochecha com a linha do meio do rosto.** Uma conta que alisava ondas tirou 3,3 mm da bochecha sem o contorno mudar.
 - **Moveu o olho, meça a maçã e a bochecha de novo contra ele.**
 - **A abertura do olho na argila é a pintada na foto, a até 1 mm.** Maior que isso, pálpebra e cílio caem pintados em cima do globo e o olhar fica parado.
-- **Queixo e mandíbula são uma curva só.** Meça no arquivo final, não na receita: `node rosto/borda.mjs azul-frente.json final.glb`.
-- **Depois de deformar:** `node rosto/invalidos.mjs final.glb`.
+- **Queixo e mandíbula são uma curva só.** Meça no arquivo final, não na receita: o `confere.mjs` faz isso se houver `azul-frente.json` na pasta.
 
 ## Cor tirada da referência
 - Projetada como luz própria da pele, a foto traz textura, cor, luz e sombra de uma vez. O preço: a luz fica presa nela, e no escuro o rosto não escurece. Em jogo, ligue esse brilho à luz da cena.
