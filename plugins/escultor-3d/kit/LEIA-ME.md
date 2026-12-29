@@ -13,6 +13,8 @@ As ferramentas que os agentes usam. Também dá para usar à mão, de qualquer p
 | `grade-textura.mjs` | mede a tinta: o que está claro, vermelho ou liso demais, casa a casa | Node 18, ffmpeg |
 | `prova-da-regua.mjs` | prova que a régua de tinta diz a verdade com o seu desenho | Node 18, ffmpeg |
 | `contorno-azul.mjs` | grade de 1 cm com o contorno traçado em azul por cima da imagem, e as linhas em mm | Node 18, ffmpeg, navegador |
+| `rosto/novo.mjs` | monta a oficina de um rosto: a receita do zero e as conferências (`rosto/ARGILA.md`); `--exemplo` traz um rosto inventado | Node 18, ffmpeg |
+| `rosto/oficina/` | o que o `novo.mjs` copia: `azul.mjs`, `fita.mjs`, `gera.mjs`, `anatomia.mjs`, `furo.mjs`, `na-grade.mjs` e a receita | Node 18, ffmpeg |
 | `rosto/confere.mjs`, `rosto/forma-aprovada.mjs` | rosto: a conferência antes de cada foto e o sim antes da cor, com trava (`ROSTO.md`) | Node 18 |
 | `contorno.mjs` | põe as linhas do desenho por cima do modelo e diz quanto o contorno sai, sem marcar ponto | Node 18, ffmpeg |
 | `previa.mjs` | desenha a forma em barro sem gerar malha | Node 22.15, ffmpeg |

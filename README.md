@@ -30,6 +30,8 @@ De frente, a textura engana. É virando o rosto que se vê se a forma está cert
 - **Cabelo é etapa própria.** A foto serve de marca e o fio 3D vai por cima. As primeiras pontas pareciam um pente, e os primeiros fios soltos, uma mola.
 - **Cabelo preto se acerta no brilho.** Ele saiu cinza e chapado; depois, com brilho demais, estourou em branco. De frente não se via: só girando a cabeça.
 - **Regra que importa vira trava.** Medimos o trabalho inteiro: 22 minutos foram de cor em forma ainda não aprovada, e dez de treze defeitos que a pessoa achou, um programa acharia antes. Agora, sem conferência não há foto, e a cor pede o sim da pessoa.
+- **Foto de lado quase reta engana.** Virada 14 graus, ela afundou o olho 1 cm em três argilas, com a frente perfeita. Agora um programa confere o giro e mede o rosto a 40 graus.
+- **Do zero ganhou do molde.** Em três rostos, a argila tirada do desenho azul venceu a que partia do molde de outra pessoa. A receita vem no pacote.
 - **Muitas voltas curtas.** O rosto todo levou horas. Cada conserto do fim levou de 5 a 16 minutos, com a pessoa dizendo o que estava errado.
 
 ![Queixo na grade: referência, modelo e argila, com o mesmo contorno azul](imagens/rosto-na-grade.jpg)
@@ -64,6 +66,7 @@ O que já foi provado e o que não:
 | Roupa, mãos, rosto e cabelo curto | provado em personagens vestidos, com nota 8 |
 | Criatura grande | provado, com várias voltas |
 | Rosto em close, com referência realista | provado em dois bustos, com muitas voltas; pesado para jogo |
+| Argila de rosto pela receita automática | três testes de argila; ainda sem um busto levado até a cor |
 | Corpo nu | funciona, mas dá trabalho |
 | Pesos calculados nas poses, roupa que segue a pele | provado num personagem e no exemplo do kit |
 | Pelo de bicho | provisório |

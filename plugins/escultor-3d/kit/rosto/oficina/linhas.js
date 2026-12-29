@@ -1,0 +1,17 @@
+// OS VINCOS DA PELE, tirados do azul: prega da pálpebra, bolsa e dobra do sorriso. Ruga de testa e pé de galinha são desta pessoa: some as dela em VINCOS, com `faz`, pelos pontos traçados na foto.
+// @guia [x, y] em cm, com sinal.
+import { gauss, limita, suave } from './_motor/massa.js'; import { TEM } from './retrato.js'; import { MD } from './medidas.js';
+/** Curva lisa pelos pontos (Catmull-Rom). */
+const lisa = (P, k = 5) => { const o = []; for (let i = 0; i < P.length - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)]; for (let q = 0; q < k; q++) { const t = q / k; o.push([0, 1].map((e) => 0.5 * (2 * b[e] + (c[e] - a[e]) * t + (2 * a[e] - 5 * b[e] + 4 * c[e] - d[e]) * t * t + (3 * b[e] - a[e] - 3 * c[e] + d[e]) * t ** 3))); } } o.push(P.at(-1)); return o; };
+const faz = (P, o) => { if (P[0][0] > P.at(-1)[0]) P = P.slice().reverse(); P = lisa(P); const R = o.R ?? 0.9; return { P, i: 0.18, e: 0.18, ...o, cx: [Math.min(...P.map((p) => p[0])) - R, Math.max(...P.map((p) => p[0])) + R], cy: [Math.min(...P.map((p) => p[1])) - R, Math.max(...P.map((p) => p[1])) + R] }; };
+/** Distância com sinal (mais = por cima, ou por fora nas de pé) e a força, que morre nas pontas. */
+export const acha = (L, x, y) => { if (x < L.cx[0] || x > L.cx[1] || y < L.cy[0] || y > L.cy[1]) return null; let m = 9, T = 0, S = 1; const P = L.P, n = P.length - 1; for (let i = 0; i < n; i++) { const [a, b] = P[i], X = P[i + 1][0] - a, Y = P[i + 1][1] - b, t = limita(((x - a) * X + (y - b) * Y) / (X * X + Y * Y)), d = Math.hypot(x - a - X * t, y - b - Y * t); if (d < m) { m = d; T = (i + t) / n; S = X * (y - b) - Y * (x - a) >= 0 ? 1 : -1; } } return [m * S, suave(0, L.i, T) * suave(1, 1 - L.e, T)]; };
+// @parte vincos | rosto | dobra que sai da malha: v = fundo, l = largura do vale, m = monte de carne, o = onde ele fica (mais = por cima/fora), k = largura dele, c = cor | mexa: esses números
+// desenhados a partir do azul: a prega acompanha a pálpebra de cima, a dobra vai da asa ao canto da boca. Fundos macios, os que serviram nos dois rostos
+const prega = (O, s) => { const P = [0.06, 0.2, 0.4, 0.6, 0.8, 0.94, 1.08].map((t) => { const a = O.x0 + (O.x1 - O.x0) * t; return [s * a, O.cima(Math.min(a, O.x1)) + (O.fechado ? 0.36 : 0.27) - 0.1 * Math.max(0, t - 0.7)]; }); return faz(P, { v: O.fechado ? 0.03 : 0.05, l: 0.10, m: 0.04, o: 0.25, k: 0.19, c: 0.95, i: s > 0 ? 0.2 : 0.12, e: s > 0 ? 0.12 : 0.2, olho: 1 }); };
+const bolsa = (O, s) => faz([0.1, 0.35, 0.6, 0.85].map((t) => { const a = O.x0 + (O.x1 - O.x0) * t; return [s * a, O.baixo(a) - 0.5]; }), { v: 0.03, l: 0.13, m: 0.04, o: 0.28, k: 0.2, c: 0.5, i: 0.3, e: 0.3 });
+const dobra = (s) => faz([[MD.asaX + 0.2, MD.asaY + 0.35], [MD.asaX + 0.6, MD.asaY - 0.8], [MD.meia + 0.45, MD.boca + 1.1], [MD.meia + 0.75, MD.boca], [MD.meia + 0.8, MD.boca - 0.9]].map(([x, y]) => [s * x, y]), { v: 0.04, l: 0.24, m: 0.04, o: 0.6, k: 0.5, c: 0.4, R: 1.7, i: 0.25, e: 0.45, olho: 1 });
+export const VINCOS = [prega(MD.E, -1), prega(MD.D, 1), bolsa(MD.E, -1), bolsa(MD.D, 1), dobra(-1), dobra(1)];
+export const altura = (x, y) => { let h = 0; for (const L of VINCOS) { const q = acha(L, x, y); if (q) h += (L.olho ? 1 : TEM.rugas) * q[1] * (L.m * gauss(q[0] - L.o, L.k) - L.v * gauss(q[0], L.l)); } return h; };
+/** Desvio do meio do rosto (olhos e nariz). Zero = centrado. */
+export const DX = 0, desl = (Y, Z) => DX * suave(-5.3, -3.9, Y) * suave(2.6, 1.2, Y) * suave(2, 5.5, Z);

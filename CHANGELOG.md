@@ -1,5 +1,14 @@
 # Mudanças
 
+## 0.5.0 (29/12/2026)
+O rosto passa a sair do desenho azul, por programa. Vem de nove argilas em três rostos, em testes de FelisbertoJPG: o rosto feito do zero ganhou do molde nos três.
+- `kit/rosto/novo.mjs` e `kit/rosto/oficina/`: a receita do zero. Ela tira as medidas do azul e gera a primeira argila em uns 10 segundos.
+- `anatomia.mjs`: mede fundura e três quartos, que a grade de frente não vê, e descobre foto de lado virada. `desgira` corrige a fundura quando não há outra foto.
+- `azul.mjs`: recusa desenho incompleto. Entram dorso do nariz, maçã, sulco, queixo, sobrancelha e expressão.
+- `na-grade.mjs`: a folha da entrega, com grade, azul e tempo gasto, sem abrir navegador. `furo.mjs`: fresta na malha.
+- `kit/rosto/ARGILA.md` e `kit/rosto/ANATOMIA.md`: a ordem, as doses e a anatomia do rosto com números.
+- `kit/exemplos/rosto/`: o desenho de um rosto inventado, para testar.
+
 ## 0.4.0 (29/12/2026)
 Rosto com menos retrabalho. Saiu da medição de um busto inteiro: 22 minutos de cor em forma ainda não aprovada, e dez de treze defeitos que um programa acharia antes da pessoa.
 - `kit/rosto/confere.mjs`: uma conferência só antes de cada foto. O `fotografar.mjs` recusa a forma que não passou, quando há `confere.json`.

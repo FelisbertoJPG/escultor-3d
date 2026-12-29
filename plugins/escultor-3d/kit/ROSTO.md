@@ -4,19 +4,22 @@ Aprendido em dois bustos, um homem e uma mulher. Leia antes de qualquer rosto qu
 
 **O que você precisa:** a mesma pessoa de frente e de perfil reto, em fundo liso, com a mesma altura. No perfil só pode aparecer um olho; se aparecer o outro, a foto está girada e o rosto sai bicudo. Use imagem sua, gerada ou de quem autorizou.
 
+**A argila tem página própria:** `rosto/ARGILA.md`, com a receita que tira as medidas do desenho azul sozinha. A anatomia, com números, está em `rosto/ANATOMIA.md`. Leia as duas antes de modelar.
+
 **Medidas:** cm no traçado, metro no `.glb`. Zero no meio dos olhos; x = esquerda da pessoa, y = cima, z = frente. As ferramentas esperam partes com nome começado por `rosto`, `olhos` e `resto` (crânio, pescoço e ombros).
 
 ## A conferência e o sim, em programa
 Regra escrita se esquece. Estas duas param o trabalho. Rode na pasta do rosto:
 - **Antes de cada foto:** `node rosto/confere.mjs antes.glb depois.glb bochecha` (na primeira versão, `-` no lugar do antes). Junta três contas: ponto sem valor, o que mudou e a borda do queixo contra o azul. Leva menos de 2 segundos. Criado o `confere.json`, o `fotografar.mjs` recusa a forma que não passou.
 - **Antes da cor:** `node rosto/forma-aprovada.mjs grava argila.glb "a fala da pessoa"`, e `node rosto/forma-aprovada.mjs modelo.glb` diz se a cor pode começar. Mudou a forma, o sim vence. Defeito que ela apontou entra com `aberto "..."` e trava até ser resolvido. Nunca escreva fala que ela não disse.
-- Elas não veem furo, onda fina, orelha, pescoço, cabelo nem expressão. Isso é olhar.
+- **Na oficina do rosto há mais três travas:** sem o azul completo, ou com a foto de lado virada, `gera.mjs` não faz argila; com erro grave de anatomia ou furo, `na-grade.mjs` não faz a folha da pessoa.
+- As duas primeiras não veem furo, onda fina, orelha, pescoço, cabelo nem expressão. Isso é olhar.
 
 **Serviço novo, escultor novo:** argila, cor e cabelo vão cada um para um agente descansado, com a `rosto/FICHA.md` preenchida. Um agente só, em cinco serviços, encheu a memória três vezes. Retoque rápido continua com o mesmo.
 
 ## A ordem
 Uma etapa de cada vez: a seguinte não conserta a anterior, só esconde.
-1. **Grade e azul.** Grade de 1 cm com letras e números sobre a foto, frente e perfil, e o contorno traçado em azul: rosto, olhos, nariz, boca, sobrancelha; de lado, também o canto do olho, a asa do nariz e a orelha. A grade e o traçado saem de `node contorno-azul.mjs medidas.json <pasta>`; o perfil sai medido: `node rosto/perfil-da-foto.mjs`.
+1. **Grade e azul.** Grade de 1 cm com letras e números sobre a foto, frente e perfil, e o contorno traçado em azul: rosto, olhos, nariz, boca, sobrancelha; de lado, também o canto do olho, a asa do nariz e a orelha. Mais as linhas do volume: dorso do nariz, maçã, sulco do sorriso, queixo e expressão. Na oficina do rosto sai de `node azul.mjs`; fora dela, de `node contorno-azul.mjs medidas.json <pasta>`. O perfil sai medido: `node rosto/perfil-da-foto.mjs`. **A pessoa vê o azul antes da argila.**
 2. **Argila até o azul fechar,** sem cor e sem cabelo. A pessoa aprova aqui, com a argila de frente, a 40 e a 90 graus. Pintar antes disso custou 22 minutos jogados fora num busto.
 3. **Volume, que o azul não vê.** Bochecha e osso do olho podem estar chapados com o contorno perfeito. Olhe a 40 graus com luz de lado, junto da referência.
 4. **Cor.** Só então a foto entra.
@@ -55,4 +58,4 @@ Uma etapa de cada vez: a seguinte não conserta a anterior, só esconde.
 ## Limites
 - Só dois rostos passaram por aqui. Criança, velho e gordo ainda não.
 - O resultado é modelo de olhar de perto. O cabelo em fio tem perto de 100 MB: para jogo, reduza ou troque por mechas chatas.
-- O código dos dois bustos não vem no kit, só o método e as ferramentas de medir. As imagens de referência também não.
+- O código dos dois bustos não vem no kit. Vem a receita do zero, sem o rosto de ninguém: ela ganhou três testes de argila, mas ainda não levou um busto até a cor. As imagens de referência também não.

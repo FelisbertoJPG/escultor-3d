@@ -1,0 +1,20 @@
+{
+ "_": "Troque pelos dados da pessoa. foto e fotoPerfil: arquivos nesta pasta. meio: x e y do meio dos olhos e mm por pixel, na frente; depois x da ponta do nariz, y do olho e mm por pixel, no perfil. largura: quanto os lados abrem, em cm; comece em 0. mulher: true usa as faixas de mulher. olhoFechado: esq, dir ou dois (esq = x negativo).",
+ "foto": "frente.jpg",
+ "fotoPerfil": "lado.jpg",
+ "meio": [
+  0,
+  0,
+  1,
+  0,
+  0,
+  1
+ ],
+ "largura": 0,
+ "mulher": false,
+ "tem": {
+  "rugas": 1,
+  "pomo": 1,
+  "assimetria": 1
+ }
+}

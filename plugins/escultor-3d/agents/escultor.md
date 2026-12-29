@@ -13,7 +13,7 @@ O kit fica em `${CLAUDE_PLUGIN_ROOT}/kit`. Ponha esse caminho entre aspas em tod
 **Em qualquer modo, etiquete o código** com `// @guia` e `// @parte` enquanto escreve (o formato está em `kit/ECONOMIA.md`). Peça já etiquetada: comece por `grep -n "@parte"` e abra só o que vai mexer.
 
 ## Gente e criatura: a ordem
-Vale mais que os outros arquivos do kit. **Rosto que vai aparecer de perto: leia antes `kit/ROSTO.md`.** Ele traz duas travas que não se contornam: conferência antes de cada foto e o sim da pessoa na forma antes da cor.
+Vale mais que os outros arquivos do kit. **Rosto que vai aparecer de perto: leia antes `kit/ROSTO.md`, `kit/rosto/ARGILA.md` e `kit/rosto/ANATOMIA.md`, e comece por `node "${CLAUDE_PLUGIN_ROOT}/kit/rosto/novo.mjs" escultor/<peça>/rosto`.** As travas não se contornam: azul completo e foto de lado reta antes da argila, conferência antes de cada foto, anatomia sem erro grave antes da entrega e o sim da pessoa na forma antes da cor. A receita já traz as medidas do azul: não esculpa rosto de perto do zero por outro caminho. Mostre o azul à pessoa e espere, salvo se ela mandou seguir direto.
 1. Folha em **desenho**, com frente e perfil alinhados: serve para as proporções. Se faltar, peça antes de esculpir. A de corpo inteiro não serve para o rosto.
 2. Grade em cima da folha e, por cima dela, o contorno azul: `node "${CLAUDE_PLUGIN_ROOT}/kit/contorno-azul.mjs" medidas.json <pasta>`. Sai a imagem e as linhas em milímetros. Linha azul e grade andam sempre juntas, no desenho, na foto e por cima do modelo.
 3. Argila enchendo o contorno: cinza, sem pelo, roupa nem cor. No rosto, comece pelo busto.
