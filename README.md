@@ -67,7 +67,8 @@ O que já foi provado e o que não:
 | Criatura grande | provado, com várias voltas |
 | Rosto em close, com referência realista | provado em dois bustos, com muitas voltas; pesado para jogo |
 | Argila de rosto pela receita automática | três testes de argila; ainda sem um busto levado até a cor |
-| Corpo nu | funciona, mas dá trabalho |
+| Corpo por partes, em argila | provado num corpo adulto, em catorze versões; ainda sem esqueleto nem cor |
+| As perguntas de método e as ferramentas de `kit/corpo/` | testadas em exemplos; ainda sem um corpo novo feito do zero com elas |
 | Pesos calculados nas poses, roupa que segue a pele | provado num personagem e no exemplo do kit |
 | Pelo de bicho | provisório |
 | Mac e Linux | deve funcionar; só foi testado no Windows |
@@ -133,11 +134,22 @@ Para ver um `.glb`, arraste para https://gltf-viewer.donmccurdy.com ou abra no B
    ```
    /escultor-3d:esculpir conceitos/goblin.png leve, goblin de 1,2 m para Unity
    ```
-4. **Responda às perguntas.** São no máximo quatro: motor, altura, limite de triângulos e esqueleto.
+4. **Responda às perguntas.** São no máximo quatro: motor, altura, limite de triângulos e esqueleto. Em gente e criatura ele pergunta também como fazer (veja abaixo).
 5. **Veja o barro.** Antes de pintar, ele mostra a forma sem cor, ao lado do desenho. É a melhor hora para pedir mudança.
 6. **Receba a entrega:** o `.glb` e as fotos ao lado do desenho, em `escultor/goblin/entrega/`.
 
 Comece por um item simples. Você aprende o ritmo gastando pouco.
+
+### Gente e criatura: por partes ou de uma vez
+
+Antes de esculpir um corpo, ele pergunta, com o tempo estimado de cada parte:
+
+1. **Por partes ou tudo de uma vez?** Por partes, cada região sai sozinha, é conferida e só então encaixa no corpo: melhor forma, mais voltas. De uma vez, você vê o corpo inteiro logo e conserta depois.
+2. **O desenho na grade** sai primeiro do corpo todo, ou só da parte escolhida?
+3. **Por qual parte começar?**
+4. **O tempo serve?** Um pé levou uns 7 minutos; uma mão, três voltas de 8; da cintura ao joelho, 16. São medidas de um corpo só, num computador só.
+
+O método, as medidas de mão, pé e braço e os erros já resolvidos estão em [CORPO.md](plugins/escultor-3d/kit/CORPO.md) e [ANATOMIA-PARTES.md](plugins/escultor-3d/kit/ANATOMIA-PARTES.md).
 
 ### Rápido, leve ou completo
 

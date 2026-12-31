@@ -8,6 +8,8 @@ O que ainda espera nota está marcado (provisório). As formas são `f(x, y, z)`
 - **Prévia em barro por raio, sem malha.** Segundos por volta, com uma luz só. `previa.mjs`.
 - **O desenho por cima do modelo.** Mostra na hora até onde cada massa vai; uma massa que resistiu a quatro tentativas acertou o comprimento na primeira prévia com as linhas em cima. `contorno.mjs`.
 - **Desenho sem luz como molde.** Um conceito pintado traz brilho e sombra que se confundem com forma. Peça ou faça uma versão dele de cor chapada, sem luz, com as linhas dos músculos. Antes de usar, sobreponha ao original e meça: só serve se o contorno bater em 95% ou mais.
+- **Corpo em partes.** Pé, mão, quadril e tronco feitos um a um, em peças próprias de poucos segundos, e encaixados por uma faixa. O pé e a mão, tortos no corpo gerado de uma vez, saíram certos assim. `CORPO.md` e `tecnicas/corpo-liso.js`.
+- **A silhueta entra por tabela.** Esticar cada altura até o azul deixa a primeira argila na proporção, e as voltas ficam para o volume. `naLinha`, em `tecnicas/corpo-liso.js`.
 - **O giro de 360 graus, com cor,** antes de oferecer opções. `giro.mjs`.
 
 ## Corpo

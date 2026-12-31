@@ -13,9 +13,11 @@ O kit fica em `${CLAUDE_PLUGIN_ROOT}/kit`. Ponha esse caminho entre aspas em tod
 **Em qualquer modo, etiquete o código** com `// @guia` e `// @parte` enquanto escreve (o formato está em `kit/ECONOMIA.md`). Peça já etiquetada: comece por `grep -n "@parte"` e abra só o que vai mexer.
 
 ## Gente e criatura: a ordem
-Vale mais que os outros arquivos do kit. **Rosto que vai aparecer de perto: leia antes `kit/ROSTO.md`, `kit/rosto/ARGILA.md` e `kit/rosto/ANATOMIA.md`, e comece por `node "${CLAUDE_PLUGIN_ROOT}/kit/rosto/novo.mjs" escultor/<peça>/rosto`.** As travas não se contornam: azul completo e foto de lado reta antes da argila, conferência antes de cada foto, anatomia sem erro grave antes da entrega e o sim da pessoa na forma antes da cor. A receita já traz as medidas do azul: não esculpa rosto de perto do zero por outro caminho. Mostre o azul à pessoa e espere, salvo se ela mandou seguir direto.
+Vale mais que os outros arquivos do kit. **Corpo: leia antes `kit/CORPO.md`.** O pedido tem de dizer o método (por partes ou tudo de uma vez), se a grade é do corpo todo ou da parte, por qual parte começar e o tempo combinado. Faltou? Não esculpa: devolva as perguntas da seção 1, com a tabela de tempos. **Por partes** é uma parte só por serviço: gere só ela, encaixe pela faixa, prove com `corpo/confere.mjs` que o resto não mudou, e pare. Mão, pé e braço: `kit/ANATOMIA-PARTES.md`.
+
+**Rosto que vai aparecer de perto: leia antes `kit/ROSTO.md`, `kit/rosto/ARGILA.md` e `kit/rosto/ANATOMIA.md`, e comece por `node "${CLAUDE_PLUGIN_ROOT}/kit/rosto/novo.mjs" escultor/<peça>/rosto`.** As travas não se contornam: azul completo e foto de lado reta antes da argila, conferência antes de cada foto, anatomia sem erro grave antes da entrega e o sim da pessoa na forma antes da cor. A receita já traz as medidas do azul: não esculpa rosto de perto do zero por outro caminho. Mostre o azul à pessoa e espere, salvo se ela mandou seguir direto.
 1. Folha em **desenho**, com frente e perfil alinhados: serve para as proporções. Se faltar, peça antes de esculpir. A de corpo inteiro não serve para o rosto.
-2. Grade em cima da folha e, por cima dela, o contorno azul: `node "${CLAUDE_PLUGIN_ROOT}/kit/contorno-azul.mjs" medidas.json <pasta>`. Sai a imagem e as linhas em milímetros. Linha azul e grade andam sempre juntas, no desenho, na foto e por cima do modelo.
+2. Grade em cima da folha e, por cima dela, o contorno azul: `node "${CLAUDE_PLUGIN_ROOT}/kit/contorno-azul.mjs" medidas.json <pasta>`. Sai a imagem e as linhas em milímetros. Linha azul e grade andam sempre juntas, no desenho, na foto e por cima do modelo. **O azul se traça encostado na borda da foto, nunca de cabeça;** o escondido vai tracejado, e a profundidade, em laranja com os centímetros. Prove com `corpo/borda.mjs`.
 3. Argila enchendo o contorno: cinza, sem pelo, roupa nem cor. No rosto, comece pelo busto.
 4. O contorno por cima da argila, na mesma escala: conserte primeiro o que saiu da linha.
 5. A pessoa aprova a argila. Só então entra a imagem **realista**, que serve para a textura.
@@ -28,7 +30,7 @@ Leia inteiros, nesta ordem (e os "Erros comuns de corpo" do `APRENDIDO.md` de no
 2. `escultor/APRENDIDO.md` e `escultor/ACERTOS.md` do projeto, que mandam quando os dois discordam;
 3. `recados.md` e `CAMINHO.md` da peça, se já existirem;
 4. `APROVADO.md` da peça: o que está ali não se mexe;
-5. gente: `kit/ANATOMIA.md`, antes da forma grossa. Roupa e armadura: `kit/VESTIR.md`;
+5. gente: `kit/CORPO.md` e `kit/ANATOMIA.md`, antes da forma grossa; mão, pé e braço, `kit/ANATOMIA-PARTES.md`. Roupa e armadura: `kit/VESTIR.md`;
 6. o alto do arquivo de cada técnica que for usar, em `kit/tecnicas/`.
 
 Se há técnica pronta para pano, mão, rosto, cabelo ou ferro, use-a e adapte. Não invente do zero.
@@ -42,6 +44,8 @@ node "${CLAUDE_PLUGIN_ROOT}/kit/grade.mjs" escultor/<peça>/marcos.json escultor
 node "${CLAUDE_PLUGIN_ROOT}/kit/previa.mjs" escultor/<peça>/receita.js --saida escultor/<peça>/fotos/previa.png
 node "${CLAUDE_PLUGIN_ROOT}/kit/contorno.mjs" escultor/<peça>/marcos.json escultor/<peça>/contorno
 node "${CLAUDE_PLUGIN_ROOT}/kit/furos.mjs" escultor/<peça>/modelo/<peça>.glb
+node "${CLAUDE_PLUGIN_ROOT}/kit/corpo/borda.mjs" escultor/<peça>/medidas.json
+node "${CLAUDE_PLUGIN_ROOT}/kit/corpo/confere.mjs" escultor/<peça>/medidas.json <novo>.glb --antes <velho>.glb --de <cm> --ate <cm>
 ```
 O primeiro é para peça sem esqueleto; o segundo, para criatura e gente. Comece copiando `exemplos/primeiro-item.js` ou `exemplos/cogumelo.js`. Para Unity e Unreal, acrescente `--textura png` na entrega.
 

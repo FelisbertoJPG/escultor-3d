@@ -8,6 +8,7 @@ Para quem quer o modelo em minutos e julga ele mesmo. Serve para item, protótip
 
 ## Regras
 1. **Um escultor só, do começo ao fim,** sem subagentes. Cada agente novo relê tudo.
+   Corpo de gente ou criatura: as perguntas da seção 1 do `CORPO.md` valem aqui também. Por partes, é uma parte por serviço.
 2. **Procure antes de escrever:** corpo, mão, pé, cabeça ou pano parecidos, em `tecnicas/` e nos kits do projeto (`escultor/kits/`). Copie e escreva só o que muda.
 3. **Rascunho grosso primeiro** (passo dobrado, textura pequena), só para a forma. A geração fina sai uma vez, no fim.
 4. **Uma folha por volta, com tudo junto:** desenho e modelo na mesma escala, e os recortes de perto. Poucas imagens não é nenhuma: toda foto tirada se abre.

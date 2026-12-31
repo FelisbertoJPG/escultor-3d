@@ -9,7 +9,7 @@ Transforma um desenho num modelo 3D em código, num arquivo `.glb`, e só entreg
 
 ## Antes de começar
 1. Rode `node plugins/escultor-3d/kit/programas.mjs`. Se faltar algo, diga o que instalar e pare.
-2. Leia inteiros, em `plugins/escultor-3d/kit/`: `LEIA-ME.md`, `APRENDIDO.md`, `ACERTOS.md` e `JURI.md`. Para gente, também `ANATOMIA.md`; rosto de perto, `ROSTO.md`; com esqueleto, `ESQUELETO.md`; com roupa, `VESTIR.md`.
+2. Leia inteiros, em `plugins/escultor-3d/kit/`: `LEIA-ME.md`, `APRENDIDO.md`, `ACERTOS.md` e `JURI.md`. Para gente, também `CORPO.md` (faça as perguntas da seção 1 antes de esculpir), `ANATOMIA.md` e `ANATOMIA-PARTES.md`; rosto de perto, `ROSTO.md`; com esqueleto, `ESQUELETO.md`; com roupa, `VESTIR.md`.
 3. Leia `plugins/escultor-3d/skills/esculpir/SKILL.md`: é o processo, passo a passo. Siga-o com as trocas da seção seguinte.
 4. Rode `node plugins/escultor-3d/kit/comecar.mjs <pasta do projeto> <nome da peça>` e leia `APRENDIDO.md` e `ACERTOS.md` da pasta `escultor/` criada. Eles mandam quando discordam do kit.
 
@@ -59,6 +59,8 @@ node plugins/escultor-3d/kit/fotografar.mjs <arquivo.glb> --saida <pasta> --vist
 node plugins/escultor-3d/kit/grade.mjs <marcos.json> <pasta>
 node plugins/escultor-3d/kit/contorno.mjs <marcos.json> <pasta>
 node plugins/escultor-3d/kit/contorno-azul.mjs <medidas.json> <pasta>
+node plugins/escultor-3d/kit/corpo/borda.mjs <medidas.json>
+node plugins/escultor-3d/kit/corpo/confere.mjs <medidas.json> <novo>.glb --antes <velho>.glb --de <cm> --ate <cm>
 node plugins/escultor-3d/kit/previa.mjs <receita.js> --saida <arquivo.png>
 node plugins/escultor-3d/kit/giro.mjs <arquivo.glb> --saida <pasta/nome>
 node plugins/escultor-3d/kit/furos.mjs <arquivo.glb>

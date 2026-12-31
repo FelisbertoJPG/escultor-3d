@@ -1,5 +1,14 @@
 # Mudanças
 
+## 0.6.0 (31/12/2026)
+Corpo por partes, e a escolha é de quem usa. Vem de um corpo inteiro levado à argila aprovada em catorze versões. O processo é de FelisbertoJPG.
+- **O agente pergunta antes de esculpir gente ou criatura:** por partes ou tudo de uma vez; o desenho na grade do corpo todo ou só da parte; por qual parte começar; e mostra o tempo estimado de cada uma.
+- `kit/CORPO.md`: o método, os tempos medidos, e os erros de virilha, axila, emenda e proporção, com o certo de cada um.
+- `kit/ANATOMIA-PARTES.md`: mão, pé e braço, com medidas e a ordem de esculpir.
+- `kit/contorno-azul.mjs`: o escondido em tracejado, a profundidade em laranja com os centímetros, e grade para corpo inteiro.
+- `kit/corpo/borda.mjs`: acusa o azul que não está encostado na foto. `kit/corpo/confere.mjs`: mede a argila contra o azul e o laranja, e prova que o resto do corpo não mudou.
+- `kit/tecnicas/corpo-liso.js`: silhueta por tabela, dobra e osso sem borda, emenda de partes e polimento.
+
 ## 0.5.0 (29/12/2026)
 O rosto passa a sair do desenho azul, por programa. Vem de nove argilas em três rostos, em testes de FelisbertoJPG: o rosto feito do zero ganhou do molde nos três.
 - `kit/rosto/novo.mjs` e `kit/rosto/oficina/`: a receita do zero. Ela tira as medidas do azul e gera a primeira argila em uns 10 segundos.

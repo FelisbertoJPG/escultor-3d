@@ -76,6 +76,7 @@ Lições gerais, provadas em peças feitas com este kit. Leia inteiro antes de c
 - **Quadril escondido pela roupa sai cru.** Corpo que vai servir de base se esculpe inteiro, liso e neutro na virilha, com a roupa como peça solta.
 - **Ferida recortada.** Pele rasga em camadas: borda grossa e irregular levantada, degrau, e fibra comprida no rumo do músculo. Riscado cruzado lembra grade.
 - **Corpo que some no chão.** A pele ou o pano principal fica bem mais claro ou mais escuro que o piso onde vai aparecer.
+- **Virilha, axila, emenda de partes e proporção:** os erros de um corpo inteiro, com o certo de cada um, estão na seção 5 do `CORPO.md`.
 
 ## Rosto: a ordem que funcionou
 - **Meça antes de detalhar, com o vão entre os olhos como régua.** A face disforme era curta: do olho ao queixo tinha 1,7 vão, e a referência, 2. Detalhe nenhum conserta proporção errada.

@@ -26,12 +26,19 @@ Não esculpa nada novo. Rode, na pasta de agora, e mostre o que saiu:
 3. Crie as pastas: `node "${CLAUDE_PLUGIN_ROOT}/kit/comecar.mjs" . "<nome da peça>"`. Copie o desenho para `escultor/<peça>/desenho/`.
 4. Leia `kit/JURI.md`, `kit/CUSTOS.md` e os cadernos do projeto em `escultor/`.
 
-**Perguntas.** Uma vez só, juntas, e só as que o desenho, o projeto e o pedido não respondem. No máximo quatro:
+**Perguntas.** Uma vez só, juntas, e só as que o desenho, o projeto e o pedido não respondem. No máximo quatro, fora as de corpo, logo abaixo:
 - em que motor vai entrar (decide a textura: PNG para Unity e Unreal, WebP para o resto);
 - a altura ou o comprimento, em metros;
 - limite de triângulos e de tamanho do arquivo;
 - se precisa de esqueleto, e com que nomes de ossos.
 Se a pessoa não souber, proponha e siga: item com até 8 mil triângulos, criatura com até 40 mil, textura de 2048.
+
+**Gente, criatura e roupa de corpo inteiro: pergunte sempre como fazer.** Junto com as de cima, antes de chamar o escultor, com a tabela de tempos da seção 1 do `kit/CORPO.md` à vista. Espere a resposta; só pule o que ela já disse no pedido:
+1. **por partes** (uma região por vez, conferida e só então encaixada) ou **tudo de uma vez**?
+2. o **desenho na grade** primeiro: do corpo todo, ou só da parte escolhida?
+3. **por qual parte** começar?
+4. o **tempo estimado** de cada parte serve?
+Escreva a escolha no alto do `CAMINHO.md` da peça e passe-a ao escultor. Ninguém para responder: siga o que o `CORPO.md` manda nesse caso. Item e arma não precisam destas perguntas.
 
 **O modo.** Se a pessoa não disse, use o leve para item e pergunte para criatura e gente, avisando do gasto:
 - **Rápido:** um escultor só, forma e tinta, sem juízes; a pessoa julga cada folha. Chame `escultor-3d:escultor` uma vez, diga "modo rápido", passe o desenho e as medidas e siga `kit/ECONOMIA.md`. Mostre o barro antes da cor. As etapas 3 a 5 abaixo não valem para ele.
@@ -46,6 +53,9 @@ Se a pessoa não souber, proponha e siga: item com até 8 mil triângulos, criat
 5. Só uma vista? Avise: as costas e o lado serão interpretação. Diga o que vai supor.
 
 ## 3. O molde, em barro
+**Gente e criatura:** antes da argila, o desenho na grade (seção 2 do `kit/CORPO.md`), mostrado à pessoa, com o sim dela.
+**Escolheu por partes?** Os passos 1 a 5 abaixo valem para cada parte. Chame o escultor com **uma parte só** por serviço, com o tempo combinado, as medidas dela e o corpo onde encaixa. Mostre a parte com a grade e o azul por cima, o antes e o depois, e os minutos gastos. Só com o sim comece a próxima. O júri julga a parte, e o corpo inteiro uma vez, no fim.
+
 1. Chame `escultor-3d:escultor`, dizendo: a peça, o caminho das vistas e a escala, o tamanho, os limites, o esqueleto, e que a etapa é só o molde, em barro, sem cor e sem pelo.
 2. **Primeiro a simetria do desenho, depois a grade.** O escultor entrega com a grade rodada.
 3. Congele as fotos da volta em `escultor/<peça>/juri/volta-<n>/fotos/` e chame os juízes (veja "O júri").

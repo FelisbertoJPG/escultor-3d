@@ -26,6 +26,7 @@ Falta alguma coisa? Mande o que tem. Ele diz o que vai supor.
 ## 2. O que acontece em cada etapa
 
 1. **Leitura.** Separa as vistas, acha a escala e faz a lista do que não pode faltar.
+   Em gente e criatura, você escolhe aqui: por partes ou de uma vez, a grade do corpo todo ou de uma parte, e por onde começar. O desenho na grade vem antes do barro, e espera o seu sim.
 2. **Molde em barro.** Só a forma, sem cor. A grade compara cada medida com o desenho.
 3. **Júri da forma.** Sem defeito provado em aberto, você vê o barro e o giro de 360 graus. Gostou, a forma trava.
    Com esqueleto, é aqui que se provam as juntas e os pesos; com roupa, é daqui que ela nasce.

@@ -12,9 +12,11 @@ As ferramentas que os agentes usam. Também dá para usar à mão, de qualquer p
 | `grade.mjs` | mede a forma: desenho e modelo na mesma grade, com a lista do que está grande ou pequeno demais | Node 18, ffmpeg |
 | `grade-textura.mjs` | mede a tinta: o que está claro, vermelho ou liso demais, casa a casa | Node 18, ffmpeg |
 | `prova-da-regua.mjs` | prova que a régua de tinta diz a verdade com o seu desenho | Node 18, ffmpeg |
-| `contorno-azul.mjs` | grade de 1 cm com o contorno traçado em azul por cima da imagem, e as linhas em mm | Node 18, ffmpeg, navegador |
+| `contorno-azul.mjs` | grade com o contorno em azul por cima da imagem, o escondido tracejado, a profundidade em laranja, e as linhas em mm | Node 18, ffmpeg, navegador |
 | `rosto/novo.mjs` | monta a oficina de um rosto: a receita do zero e as conferências (`rosto/ARGILA.md`); `--exemplo` traz um rosto inventado | Node 18, ffmpeg |
 | `rosto/oficina/` | o que o `novo.mjs` copia: `azul.mjs`, `fita.mjs`, `gera.mjs`, `anatomia.mjs`, `furo.mjs`, `na-grade.mjs` e a receita | Node 18, ffmpeg |
+| `corpo/borda.mjs` | corpo: o azul está encostado na borda da foto? | Node 18, ffmpeg |
+| `corpo/confere.mjs` | corpo: a argila contra o azul e o laranja, e a prova de que o resto não mudou | Node 18 |
 | `rosto/confere.mjs`, `rosto/forma-aprovada.mjs` | rosto: a conferência antes de cada foto e o sim antes da cor, com trava (`ROSTO.md`) | Node 18 |
 | `contorno.mjs` | põe as linhas do desenho por cima do modelo e diz quanto o contorno sai, sem marcar ponto | Node 18, ffmpeg |
 | `previa.mjs` | desenha a forma em barro sem gerar malha | Node 22.15, ffmpeg |
@@ -51,6 +53,6 @@ import { pele, haste } from 'kit/tecnicas/massa.js';
 
 Item sem esqueleto: comece por `exemplos/primeiro-item.js`. Criatura: comece por `exemplos/cogumelo.js`.
 
-Por assunto: `ANATOMIA.md` (gente), `ROSTO.md` (rosto detalhado, com referência realista), `ESQUELETO.md` (juntas e pesos), `VESTIR.md` (roupa e armadura), `CUSTOS.md` (tempo, tokens e disco), `ECONOMIA.md` (o modo rápido, as etiquetas no código e os kits do projeto).
+Por assunto: `CORPO.md` (corpo por partes ou de uma vez, com as perguntas e os tempos), `ANATOMIA.md` (gente), `ANATOMIA-PARTES.md` (mão, pé e braço, com medidas), `ROSTO.md` (rosto detalhado, com referência realista), `ESQUELETO.md` (juntas e pesos), `VESTIR.md` (roupa e armadura), `CUSTOS.md` (tempo, tokens e disco), `ECONOMIA.md` (o modo rápido, as etiquetas no código e os kits do projeto).
 
 Antes de cada peça: `APRENDIDO.md` (o que não errar), `ACERTOS.md` (o que repetir) e `JURI.md` (como se julga). Depois os do projeto, em `escultor/`. Quando os dois discordam, vale o do projeto.

@@ -1,7 +1,7 @@
 {
   "name": "escultor-3d",
   "displayName": "Escultor 3D",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Transforma desenhos em modelos 3D (.glb) feitos em código: um escultor, um texturizador, um cartógrafo, um esqueletista e três juízes que medem o modelo contra o desenho.",
   "author": { "name": "FelisbertoJPG", "url": "https://github.com/FelisbertoJPG" },
   "license": "MIT",
