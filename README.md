@@ -44,6 +44,27 @@ O método começou neste busto masculino, de meia-idade, em argila e com a pele 
 
 **O que ainda falta:** de lado, o alto do cabelo está um pouco mais escuro que na referência, e alguns fios ainda clareiam na ponta. Em fio, ele tem perto de 100 MB, pesado demais para jogo. A luz da foto fica presa na pele. O passo a passo e as ferramentas de medir estão em [ROSTO.md](plugins/escultor-3d/kit/ROSTO.md); os bustos e as referências não vêm no pacote.
 
+## Corpo em partes: como foi
+
+![Corpo inteiro desenhado na grade, de frente, de lado e de costas: borda em azul, profundidade em laranja com os centímetros](imagens/corpo-na-grade.png)
+
+O desenho que guiou o corpo, de frente, de lado e de costas, numa grade de 2 cm. Ele foi traçado por cima da borda de uma imagem de referência, que não aparece aqui. Novo na versão 0.6.
+
+**Como se lê**
+- **Azul cheio:** a borda do corpo, como a imagem mostra.
+- **Azul tracejado:** dedução. A roupa ou o braço tapava, e quem desenhou completou.
+- **Azul claro:** braços e perna de trás.
+- **Laranja:** profundidade, em centímetros. Menos afunda, mais estufa. Etiqueta cheia foi medida; etiqueta branca é estimativa.
+
+**O que aprendemos fazendo:**
+- **Uma parte de cada vez.** Gerado de uma vez, o corpo saía com pés e mãos tortos. Feitos sozinhos e encaixados depois, os dois deram certo: o pé em uns 7 minutos, a mão em três voltas.
+- **O azul se traça em cima da imagem, nunca de cabeça.** Uma linha de lado com 1,6 cm de erro deixou a frente do quadril chapada, e a argila obedeceu direitinho ao erro.
+- **A borda não mostra o volume.** Foi daí que nasceu o laranja: ele diz onde a forma afunda e quanto.
+- **Emenda é uma faixa, não um corte.** Uns 5 cm em que uma parte vira a outra. E um programa prova que o resto do corpo não mudou.
+- **Formato antes do detalhe.** A mão só acertou quando deixamos unha e linha da palma de lado e medimos uma mão de verdade.
+
+O corpo ficou aprovado em argila, na décima quarta versão. Ele não vem no pacote; o método, as medidas e as ferramentas vêm.
+
 ## O que faz e o que não faz
 
 Faz:
@@ -140,16 +161,39 @@ Para ver um `.glb`, arraste para https://gltf-viewer.donmccurdy.com ou abra no B
 
 Comece por um item simples. Você aprende o ritmo gastando pouco.
 
-### Gente e criatura: por partes ou de uma vez
+### Gente e criatura: ele pergunta antes
 
-Antes de esculpir um corpo, ele pergunta, com o tempo estimado de cada parte:
+Ao pedir um corpo, você recebe estas perguntas, todas juntas, e ele espera a resposta:
 
-1. **Por partes ou tudo de uma vez?** Por partes, cada região sai sozinha, é conferida e só então encaixa no corpo: melhor forma, mais voltas. De uma vez, você vê o corpo inteiro logo e conserta depois.
-2. **O desenho na grade** sai primeiro do corpo todo, ou só da parte escolhida?
-3. **Por qual parte começar?**
-4. **O tempo serve?** Um pé levou uns 7 minutos; uma mão, três voltas de 8; da cintura ao joelho, 16. São medidas de um corpo só, num computador só.
+| Pergunta | Escolha isto quando |
+|---|---|
+| **1. Por partes ou tudo de uma vez?** | **Por partes:** personagem visto de perto. Cada região sai sozinha, você confere, e só então ela encaixa. **De uma vez:** figurante, protótipo ou bicho pequeno. Você vê o corpo inteiro logo e conserta depois. |
+| **2. A grade é do corpo todo ou só da parte?** | **Corpo todo:** você aprova as proporções antes de qualquer argila. **Só a parte:** para começar logo ou refazer um pedaço. |
+| **3. Por qual parte começar?** | Não sabe? Tronco e quadril, que dão a proporção. Depois pernas, braços, pés e mãos. |
+| **4. O tempo de cada parte serve?** | Ele mostra a estimativa, e você corta ou aumenta. |
 
-O método, as medidas de mão, pé e braço e os erros já resolvidos estão em [CORPO.md](plugins/escultor-3d/kit/CORPO.md) e [ANATOMIA-PARTES.md](plugins/escultor-3d/kit/ANATOMIA-PARTES.md).
+Se já souber, diga tudo no pedido, e ele não pergunta de novo:
+```
+/escultor-3d:esculpir conceitos/guerreira.png leve, por partes, grade do corpo todo, começar pelo tronco
+```
+
+**O que acontece depois, em cada parte:**
+1. ele desenha a parte na grade, em azul e laranja, e espera o seu sim;
+2. esculpe só aquela parte, em argila;
+3. encaixa no corpo e prova que o resto não mudou;
+4. mostra a parte com a grade por cima, o antes e o depois, e os minutos gastos;
+5. só com o seu sim passa para a próxima.
+
+**Tempos que medimos,** num corpo só e num computador só. O seu vai variar, e quase toda parte pede mais de uma volta:
+
+| Parte | Tempo |
+|---|---|
+| pé e tornozelo | 7 min |
+| mão e pulso | 8 min por volta, em três voltas |
+| da cintura ao joelho | 16 min |
+| tronco, ombro e braço | 11 min |
+
+O método inteiro e os erros já resolvidos estão em [CORPO.md](plugins/escultor-3d/kit/CORPO.md). As medidas de mão, pé e braço, em [ANATOMIA-PARTES.md](plugins/escultor-3d/kit/ANATOMIA-PARTES.md).
 
 ### Rápido, leve ou completo
 
